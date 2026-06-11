@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLE 2.0 — Ta passerelle vers le monde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f0f4ff;color:#1a1a2e}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+[data-page]{display:none}
+[data-page].active{display:block}
+.nav{background:#1a3a8f;padding:0 24px;height:54px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;font-size:18px;color:#fff;font-weight:700}
+.nav-logo em{color:#93c5fd;font-style:normal}
+.nav-tag{font-size:11px;color:#93c5fd;opacity:.8}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-link{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:500;color:rgba(255,255,255,.75);background:transparent;border:none}
+.nav-link:hover,.nav-link:focus{background:rgba(255,255,255,.15);color:#fff}
+.nav-cta{background:#fff!important;color:#1a3a8f!important}
+.sub-nav{background:#1a3a8f;padding:0 20px;height:50px;display:flex;align-items:center}
+.sub-logo{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:700}
+.sub-logo em{color:#93c5fd;font-style:normal}
+.sub-back{font-size:12px;color:#93c5fd;background:none;border:none;margin-left:auto;padding:6px 12px;border-radius:20px}
+.sub-back:hover{background:rgba(255,255,255,.15);color:#fff}
+.hero{background:#1a3a8f;padding:48px 24px 0;text-align:center}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 16px;background:rgba(255,255,255,.15);border-radius:20px;font-size:12px;color:rgba(255,255,255,.9);margin-bottom:16px}
+.hero h1{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:8px}
+.hero h1 em{color:#93c5fd;font-style:normal}
+.hero p{font-size:15px;color:rgba(255,255,255,.75);max-width:520px;margin:0 auto 28px;line-height:1.7}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.btn-primary{padding:12px 28px;background:#fff;color:#1a3a8f;border-radius:24px;font-size:14px;font-weight:600;border:none}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{padding:12px 28px;background:rgba(255,255,255,.15);color:#fff;border-radius:24px;font-size:14px;font-weight:500;border:1.5px solid rgba(255,255,255,.35)}
+.btn-secondary:hover{background:rgba(255,255,255,.25)}
+.hero-photo{width:100%;height:260px;object-fit:cover;object-position:center 30%;display:block;filter:brightness(.75)}
+.test-banner{background:#fff;border-bottom:1px solid #dde3f5;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tb-icon{width:44px;height:44px;border-radius:12px;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tb-cta{margin-left:auto;padding:9px 20px;background:#1a3a8f;color:#fff;border:none;border-radius:20px;font-size:13px;font-weight:600}
+.stats-band{background:#fff;border-bottom:1px solid #dde3f5;padding:16px 24px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.stat-n{font-size:22px;font-weight:600;color:#1a3a8f}
+.stat-l{font-size:11px;color:#888;margin-top:2px}
+.section{max-width:900px;margin:0 auto;padding:36px 20px}
+.sec-tag{display:inline-block;padding:3px 12px;background:#dbeafe;color:#1d4ed8;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:10px}
+.sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.sec-sub{font-size:13px;color:#555;margin-bottom:24px;line-height:1.7}
+.divider{height:1px;background:#dde3f5;margin:0 20px}
+.lvl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.lvl-card{border-radius:12px;padding:16px 12px;text-align:center;border:2px solid transparent;transition:transform .15s;position:relative;cursor:pointer}
+.lvl-card:hover{transform:translateY(-2px)}
+.la1{background:#dbeafe;color:#1d4ed8}.la2{background:#dcfce7;color:#15803d}
+.lb1{background:#fef9c3;color:#a16207}.lb2{background:#ffe4e6;color:#be123c}
+.lc1{background:#f3e8ff;color:#7e22ce}.lc2{background:#f1f5f9;color:#334155}
+.lvl-code{font-size:24px;font-weight:700;margin-bottom:4px}
+.lvl-name{font-size:11px;font-weight:500;opacity:.85}
+.lvl-count{font-size:10px;opacity:.65;margin-top:5px}
+.lvl-badge{position:absolute;top:-6px;right:-6px;background:#1a3a8f;color:#fff;font-size:9px;font-weight:600;padding:2px 7px;border-radius:10px}
+.lvl-soon{opacity:.5;cursor:default}.lvl-soon:hover{transform:none}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.feat-card{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:16px}
+.feat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.feat-title{font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:5px}
+.feat-desc{font-size:12px;color:#555;line-height:1.6}
+.feat-soon{display:inline-block;margin-top:6px;padding:2px 8px;background:#fff8e6;color:#a16207;border-radius:10px;font-size:10px;font-weight:600;border:1px solid #fde68a}
+.types-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.type-card{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:14px;text-align:center}
+.type-name{font-size:12px;font-weight:500;color:#1a1a2e;margin-bottom:3px;margin-top:8px}
+.type-desc{font-size:11px;color:#888}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.testi-card{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:16px}
+.testi-stars{color:#f59e0b;font-size:13px;margin-bottom:8px}
+.testi-text{font-size:13px;color:#444;line-height:1.6;margin-bottom:12px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:8px}
+.testi-av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.cta-block{background:#1a3a8f;border-radius:16px;padding:32px 24px;text-align:center;margin:0 20px 32px}
+.cta-title{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:8px}
+.cta-sub{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:20px}
+.footer{background:#fff;border-top:1px solid #dde3f5;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.f-logo{font-family:'Playfair Display',serif;font-size:15px;color:#1a3a8f;font-weight:700}
+.f-logo em{color:#4f8ef7;font-style:normal}
+.f-center{font-size:12px;color:#888;text-align:center}
+.f-credit{font-size:13px;color:#1a3a8f;font-weight:600;margin-top:3px}
+.intro-wrap{max-width:620px;margin:0 auto;padding:32px 20px}
+.intro-badge{display:inline-flex;gap:6px;padding:5px 14px;background:#dbeafe;color:#1d4ed8;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:16px}
+.intro-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#1a1a2e;margin-bottom:8px}
+.intro-sub{font-size:14px;color:#555;line-height:1.7;margin-bottom:24px}
+.intro-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.intro-card{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:14px;text-align:center;font-size:11px;color:#888}
+.intro-card strong{display:block;font-size:12px;color:#1a1a2e;margin:6px 0 3px}
+.intro-note{background:#fff8e6;border-left:3px solid #f59e0b;padding:12px 14px;font-size:12px;color:#a16207;line-height:1.6;margin-bottom:24px;border-radius:0 10px 10px 0}
+.btn-big{width:100%;padding:14px;background:#1a3a8f;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600}
+.test-wrap{max-width:660px;margin:0 auto;padding:20px}
+.test-hdr{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:14px 18px;margin-bottom:16px}
+.test-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.comp-label{font-size:13px;font-weight:600;color:#1a1a2e;display:flex;align-items:center;gap:7px}
+.comp-badge{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.q-counter{font-size:12px;color:#888;background:#f5f7ff;padding:4px 10px;border-radius:20px}
+.prog-bar{background:#f0f4ff;border-radius:6px;height:6px}
+.prog-fill{background:#1a3a8f;height:6px;border-radius:6px;transition:width .4s}
+.steps{display:flex;gap:4px;margin-top:10px}
+.step{flex:1;height:4px;border-radius:2px;background:#f0f4ff}
+.step.done{background:#22c55e}.step.cur{background:#1a3a8f}
+.q-card{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:20px;margin-bottom:12px}
+.lv-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:10px;font-weight:600;margin-bottom:10px}
+.ta1{background:#dbeafe;color:#1d4ed8}.ta2{background:#dcfce7;color:#15803d}
+.tb1{background:#fef9c3;color:#a16207}.tb2{background:#ffe4e6;color:#be123c}
+.tc1{background:#f3e8ff;color:#7e22ce}.tc2{background:#f1f5f9;color:#334155}
+.q-text{font-size:14px;font-weight:500;color:#1a1a2e;line-height:1.6;margin-bottom:14px}
+.doc-box{background:#f5f7ff;border-radius:10px;padding:12px 14px;font-size:13px;color:#333;line-height:1.7;margin-bottom:14px;border:1px solid #dde3f5}
+.doc-lbl{font-size:11px;font-weight:600;color:#1a3a8f;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #dde3f5;font-size:13px;color:#333;background:#fff;text-align:left;width:100%}
+.opt:hover:not(:disabled){border-color:#4f8ef7;background:#f5f7ff}
+.opt.correct{background:#dcfce7!important;border-color:#86efac!important;color:#15803d!important;font-weight:500}
+.opt.wrong{background:#ffe4e6!important;border-color:#fca5a5!important;color:#be123c!important}
+.opt.show-ans{background:#dcfce7!important;border-color:#86efac!important;color:#15803d!important}
+.opt-l{width:24px;height:24px;border-radius:50%;background:#f0f4ff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1a3a8f;flex-shrink:0}
+.skip-btn{width:100%;padding:9px;background:#fff7ed;color:#c2410c;border:1.5px dashed #fed7aa;border-radius:10px;font-size:12px;font-weight:500;margin-bottom:4px}
+.fb-t{padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:8px}
+.fb-t.ok{background:#dcfce7;color:#15803d;border-left:3px solid #22c55e}
+.fb-t.ko{background:#ffe4e6;color:#be123c;border-left:3px solid #f87171}
+.fb-t.sk{background:#fff7ed;color:#c2410c;border-left:3px solid #f97316}
+.btn-next{width:100%;padding:11px;background:#1a3a8f;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;margin-top:8px;display:none}
+.btn-next.show{display:block}
+.audio-box{display:flex;align-items:center;gap:12px;background:#f5f7ff;border-radius:10px;padding:12px 14px;margin-bottom:14px;border:1px solid #dde3f5;cursor:pointer}
+.audio-play{width:36px;height:36px;border-radius:50%;background:#1a3a8f;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;color:#fff}
+.audio-info{flex:1}
+.audio-title{font-size:12px;font-weight:600;color:#1a1a2e}
+.audio-sub{font-size:11px;color:#888;margin-top:2px}
+.result-wrap{max-width:620px;margin:0 auto;padding:24px 20px}
+.res-hero{background:#1a3a8f;border-radius:16px;padding:28px 24px;text-align:center;margin-bottom:20px;color:#fff}
+.res-hero h2{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:4px}
+.res-level{font-size:52px;font-weight:700;margin-bottom:4px}
+.res-level-name{font-size:16px;font-weight:500;opacity:.9;margin-bottom:16px}
+.res-scores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rs-item{background:rgba(255,255,255,.15);border-radius:10px;padding:10px 16px;text-align:center;min-width:90px}
+.rs-n{font-size:20px;font-weight:600}
+.rs-l{font-size:10px;opacity:.75;margin-top:2px;line-height:1.4}
+.disclaimer{background:#fff8e6;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;gap:10px}
+.disc-text{font-size:12px;color:#a16207;line-height:1.7}
+.disc-text strong{display:block;margin-bottom:3px;color:#92400e}
+.comp-results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.cr{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:14px;text-align:center}
+.cr-comp{font-size:11px;color:#888;margin-bottom:4px;margin-top:4px}
+.cr-level{font-size:18px;font-weight:700}
+.cr-score{font-size:11px;color:#888;margin-top:3px}
+.rec-box{background:#fff;border-radius:12px;border:2px solid #1a3a8f;padding:20px;margin-bottom:12px}
+.rec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rec-badge{font-size:22px;font-weight:700;padding:8px 16px;border-radius:10px}
+.skill-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.skill-pill{padding:5px 12px;border-radius:20px;font-size:12px;background:#f5f7ff;color:#1a3a8f;border:1px solid #dde3f5;cursor:pointer;font-weight:500}
+.skill-pill:hover{background:#1a3a8f;color:#fff}
+.btn-start-lv{width:100%;padding:12px;background:#1a3a8f;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600}
+.btn-restart{width:100%;padding:11px;background:#fff;color:#1a3a8f;border:1.5px solid #1a3a8f;border-radius:10px;font-size:13px;margin-top:10px}
+.parc-wrap{max-width:680px;margin:0 auto;padding:20px 16px}
+.parc-hdr{border-radius:16px;padding:20px;color:#fff;margin-bottom:16px;text-align:center}
+.parc-hdr-a1{background:#1a3a8f}
+.parc-hdr-a2{background:#15803d}
+.parc-tag{display:inline-block;padding:4px 16px;border-radius:20px;background:rgba(255,255,255,.2);font-size:12px;font-weight:600;margin-bottom:8px}
+.parc-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:4px}
+.parc-sub{font-size:12px;opacity:.8;margin-bottom:14px}
+.parc-prog{background:rgba(255,255,255,.2);border-radius:6px;height:8px;max-width:300px;margin:0 auto 6px}
+.parc-fill{background:#fff;height:8px;border-radius:6px;transition:width .4s}
+.parc-lbl{font-size:11px;opacity:.75}
+.obj-nav{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;background:#fff;border-bottom:1px solid #dde3f5;margin-bottom:16px}
+.obj-chip{flex-shrink:0;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap;border:1.5px solid #dde3f5;background:#f5f7ff;color:#555;cursor:pointer}
+.obj-chip.active{background:#1a3a8f;color:#fff;border-color:#1a3a8f}
+.module{background:#fff;border-radius:12px;border:1px solid #dde3f5;margin-bottom:16px;overflow:hidden}
+.mod-head{padding:14px 16px;border-bottom:1px solid #f0f4ff;display:flex;align-items:center;gap:10px}
+.mod-icon{font-size:22px}
+.mod-title{font-size:14px;font-weight:600;color:#1a1a2e}
+.mod-sub{font-size:11px;color:#888;margin-top:2px}
+.mod-badge{margin-left:auto;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.mb-b{background:#dbeafe;color:#1d4ed8}
+.mb-g{background:#dcfce7;color:#15803d}
+.mb-a{background:#fef9c3;color:#a16207}
+.mb-p{background:#f3e8ff;color:#7e22ce}
+.mod-body{padding:16px}
+.cecrl{font-size:10px;color:#6b7280;background:#f3f4f6;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:10px}
+.qcm-opts{display:flex;flex-direction:column;gap:8px}
+.qcm-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #dde3f5;font-size:13px;color:#333;background:#fff;text-align:left;width:100%}
+.qcm-opt:hover:not(:disabled){border-color:#4f8ef7;background:#f5f7ff}
+.qcm-opt.correct{background:#dcfce7!important;border-color:#86efac!important;color:#15803d!important;font-weight:500}
+.qcm-opt.wrong{background:#ffe4e6!important;border-color:#fca5a5!important;color:#be123c!important}
+.q-ltr{width:26px;height:26px;border-radius:50%;background:#f0f4ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#1a3a8f;flex-shrink:0}
+.fb-box{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.5}
+.fb-ok{background:#dcfce7;color:#15803d;border-left:3px solid #22c55e}
+.fb-ko{background:#ffe4e6;color:#be123c;border-left:3px solid #f87171}
+.trous-txt{font-size:14px;line-height:2.6;color:#1a1a2e;margin-bottom:12px}
+.trou{border:none;border-bottom:2px solid #4f8ef7;background:transparent;font-size:14px;font-family:'Inter',sans-serif;color:#1a3a8f;font-weight:500;text-align:center;outline:none;width:100px;padding:0 4px}
+.trou.ok{border-color:#22c55e;color:#15803d}
+.trou.err{border-color:#f87171;color:#be123c}
+.vf-stmt{font-size:14px;color:#1a1a2e;line-height:1.6;margin-bottom:8px;padding:10px 14px;background:#f5f7ff;border-radius:10px;border-left:3px solid #4f8ef7}
+.vf-row{display:flex;gap:8px;margin-bottom:10px}
+.vf-btn{flex:1;padding:9px;border-radius:10px;border:1.5px solid #dde3f5;font-size:13px;font-weight:500;background:#fff}
+.vf-btn.sv{background:#dcfce7;color:#15803d;border-color:#86efac}
+.vf-btn.sf{background:#ffe4e6;color:#be123c;border-color:#fca5a5}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.match-col{display:flex;flex-direction:column;gap:6px}
+.match-item{padding:9px 12px;border-radius:10px;border:1.5px solid #dde3f5;font-size:13px;cursor:pointer;background:#fff;text-align:center}
+.match-item:hover{border-color:#4f8ef7;background:#f5f7ff}
+.match-item.sel{background:#dbeafe;border-color:#4f8ef7;color:#1d4ed8;font-weight:500}
+.match-item.matched{background:#dcfce7;border-color:#86efac;color:#15803d;font-weight:500;cursor:default}
+.match-item.bad{background:#ffe4e6;border-color:#fca5a5;animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.score-box{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f0f4ff;border-radius:10px;margin-top:12px}
+.score-circle{width:44px;height:44px;border-radius:50%;background:#1a3a8f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0}
+.btn-check{width:100%;padding:11px;background:#1a3a8f;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;margin-top:12px}
+.btn-check:disabled{opacity:.4;cursor:not-allowed}
+.nav-suiv{background:#fff;border-radius:12px;border:1px solid #dde3f5;padding:16px;margin-top:20px;text-align:center}
+.ns-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:4px}
+.ns-sub{font-size:12px;color:#888;margin-bottom:14px}
+.btn-suiv{width:100%;padding:12px;background:#1a3a8f;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;margin-bottom:8px}
+.btn-home{width:100%;padding:10px;background:#f5f7ff;color:#555;border:1px solid #dde3f5;border-radius:10px;font-size:13px;margin-top:6px}
+@media(max-width:500px){.nav-tag,.intro-cards{display:none}.hero h1{font-size:24px}.comp-results{grid-template-columns:1fr}.hero-photo{height:180px}}
+</style>
+</head>
+<body>
+
+<!-- ACCUEIL -->
+<div data-page="accueil" class="active">
+  <nav class="nav">
+    <div class="nav-logo">FLE <em>2.0</em></div>
+    <div class="nav-tag">Ta passerelle vers le monde</div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="goTo('sec-levels')">Niveaux</button>
+      <button class="nav-link" onclick="goTo('sec-feat')">Fonctionnalités</button>
+      <button class="nav-link" onclick="showPage('test-intro')">Tester mon niveau</button>
+      <button class="nav-link nav-cta" onclick="showPage('a1')">Commencer</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-pill">🇲🇦 Une plateforme 100% marocaine dédiée à l'apprentissage du français</div>
+    <h1>Ta passerelle vers <em>le monde</em></h1>
+    <p>Progresser en français pas à pas, avec des activités autocorrectives adaptées aux niveaux du CECRL.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('a1')">▶ Commencer gratuitement</button>
+      <button class="btn-secondary" onclick="showPage('test-intro')">🎯 Tester mon niveau</button>
+    </div>
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80" alt="Apprenants de français">
+  </div>
+  <div class="test-banner">
+    <div class="tb-icon">🎯</div>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:#1a1a2e">Tu ne sais pas quel niveau choisir ?</div>
+      <div style="font-size:12px;color:#888;margin-top:2px">Fais le test de positionnement — 18 questions progressives · Résultat immédiat</div>
+    </div>
+    <button class="tb-cta" onclick="showPage('test-intro')">→ Faire le test</button>
+  </div>
+  <div class="stats-band">
+    <div><div class="stat-n">6</div><div class="stat-l">niveaux CECRL</div></div>
+    <div><div class="stat-n">100+</div><div class="stat-l">activités autocorrectives</div></div>
+    <div><div class="stat-n">5</div><div class="stat-l">types d'exercices</div></div>
+    <div><div class="stat-n">100%</div><div class="stat-l">gratuit pour commencer</div></div>
+  </div>
+  <div class="section" id="sec-levels">
+    <div class="sec-tag">Parcours par niveau</div>
+    <div class="sec-title">Choisis ton niveau CECRL</div>
+    <div class="sec-sub">Chaque niveau suit exactement les objectifs du Cadre Européen Commun de Référence.</div>
+    <div class="lvl-grid">
+      <div class="lvl-card la1" onclick="showPage('a1')"><div class="lvl-badge">Disponible</div><div class="lvl-code">A1</div><div class="lvl-name">Découverte</div><div class="lvl-count">7 objectifs · 28 activités</div></div>
+      <div class="lvl-card la2" onclick="showPage('a2')"><div class="lvl-badge">Disponible</div><div class="lvl-code">A2</div><div class="lvl-name">Intermédiaire</div><div class="lvl-count">7 objectifs · 28 activités</div></div>
+      <div class="lvl-card lb1 lvl-soon"><div class="lvl-code">B1</div><div class="lvl-name">Seuil</div><div class="lvl-count">Bientôt disponible</div></div>
+      <div class="lvl-card lb2 lvl-soon"><div class="lvl-code">B2</div><div class="lvl-name">Avancé</div><div class="lvl-count">Bientôt disponible</div></div>
+      <div class="lvl-card lc1 lvl-soon"><div class="lvl-code">C1</div><div class="lvl-name">Autonome</div><div class="lvl-count">Phase 3</div></div>
+      <div class="lvl-card lc2 lvl-soon"><div class="lvl-code">C2</div><div class="lvl-name">Maîtrise</div><div class="lvl-count">Phase 3</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section" id="sec-feat">
+    <div class="sec-tag">Fonctionnalités</div>
+    <div class="sec-title">Tout pour progresser vraiment</div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon" style="background:#dbeafe">✅</div><div class="feat-title">Autocorrection instantanée</div><div class="feat-desc">Chaque réponse est corrigée avec une explication pédagogique.</div></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#dcfce7">📊</div><div class="feat-title">Score et progression</div><div class="feat-desc">Un score sur chaque activité et suivi de progression par objectif.</div></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#f3e8ff">🏅</div><div class="feat-title">Basé sur le CECRL</div><div class="feat-desc">Chaque activité correspond à un descripteur officiel européen.</div></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fff8e6">✨</div><div class="feat-title">Correction IA</div><div class="feat-desc">Correction de productions écrites par l'IA avec réécriture complète.</div><div class="feat-soon">🔜 À venir</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section">
+    <div class="sec-tag">Types d'activités</div>
+    <div class="sec-title">Des exercices variés et autocorrectifs</div>
+    <div class="types-grid">
+      <div class="type-card"><div style="font-size:26px">📋</div><div class="type-name">QCM</div><div class="type-desc">Choix multiple avec feedback</div></div>
+      <div class="type-card"><div style="font-size:26px">✍️</div><div class="type-name">Texte à trous</div><div class="type-desc">Compléter avec les bons mots</div></div>
+      <div class="type-card"><div style="font-size:26px">☑️</div><div class="type-name">Vrai / Faux</div><div class="type-desc">Compréhension de documents</div></div>
+      <div class="type-card"><div style="font-size:26px">🔗</div><div class="type-name">Association</div><div class="type-desc">Relier les éléments</div></div>
+      <div class="type-card"><div style="font-size:26px">🔜</div><div class="type-name">Production IA</div><div class="type-desc">À venir prochainement</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section">
+    <div class="sec-tag">Témoignages</div>
+    <div class="sec-title">Ce qu'en disent les apprenants</div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div style="font-size:13px;color:#444;line-height:1.6;margin-bottom:12px;font-style:italic">"Les exercices sont très bien adaptés à mon niveau. Je progresse vraiment !"</div><div class="testi-author"><img class="testi-av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Amine"><div><div style="font-size:12px;font-weight:500">Amine K.</div><div style="font-size:11px;color:#888">Niveau A1 · Rabat</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div style="font-size:13px;color:#444;line-height:1.6;margin-bottom:12px;font-style:italic">"Je vois exactement où j'en suis et ce qu'il me reste à apprendre."</div><div class="testi-author"><img class="testi-av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="Sara"><div><div style="font-size:12px;font-weight:500">Sara B.</div><div style="font-size:11px;color:#888">Niveau A2 · Casablanca</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div style="font-size:13px;color:#444;line-height:1.6;margin-bottom:12px;font-style:italic">"Enfin une plateforme qui correspond vraiment au contexte marocain !"</div><div class="testi-author"><img class="testi-av" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="Youssef"><div><div style="font-size:12px;font-weight:500">Youssef M.</div><div style="font-size:11px;color:#888">Niveau B1 · Marrakech</div></div></div></div>
+    </div>
+  </div>
+  <div style="padding:0 20px 32px">
+    <div class="cta-block">
+      <div class="cta-title">Prêt à progresser en français ?</div>
+      <div class="cta-sub">Commence gratuitement. Aucune inscription requise.</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="showPage('a1')">▶ Commencer le niveau A1</button>
+        <button class="btn-secondary" onclick="showPage('test-intro')">🎯 Tester mon niveau</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="f-logo">FLE <em>2.0</em></div>
+    <div class="f-center"><div>Ta passerelle vers le monde · © 2025</div><div class="f-credit">Créé par Yassine Yacoubi</div></div>
+    <div style="display:flex;gap:16px"><span style="font-size:12px;color:#888;cursor:pointer">À propos</span><span style="font-size:12px;color:#888;cursor:pointer">Contact</span><span style="font-size:12px;color:#888;cursor:pointer">CECRL</span></div>
+  </footer>
+</div>
+
+<!-- TEST INTRO -->
+<div data-page="test-intro">
+  <nav class="sub-nav"><div class="sub-logo">FLE <em>2.0</em></div><button class="sub-back" onclick="showPage('accueil')">← Retour</button></nav>
+  <div class="intro-wrap">
+    <div class="intro-badge">🎯 Test de positionnement</div>
+    <div class="intro-title">Quel est ton niveau de français ?</div>
+    <div class="intro-sub">Ce test évalue trois compétences avec des questions progressives et te positionne sur l'échelle CECRL de A1 à C2.</div>
+    <div class="intro-cards">
+      <div class="intro-card"><div style="font-size:22px">📖</div><strong>Compréhension écrite</strong>6 documents authentiques</div>
+      <div class="intro-card"><div style="font-size:22px">🎧</div><strong>Compréhension orale</strong>6 extraits audio naturels</div>
+      <div class="intro-card"><div style="font-size:22px">🔤</div><strong>Activités linguistiques</strong>Grammaire, lexique, conjugaison</div>
+    </div>
+    <div class="intro-note"><strong>💡 Astuce :</strong> Si une question est trop difficile, clique sur "Je passe".</div>
+    <button class="btn-big" onclick="demarrerTest()">▶ Commencer le test</button>
+  </div>
+</div>
+
+<!-- TEST -->
+<div data-page="test">
+  <nav class="sub-nav"><div class="sub-logo">FLE <em>2.0</em></div><button class="sub-back" onclick="showPage('accueil')">✕ Quitter</button></nav>
+  <div class="test-wrap">
+    <div class="test-hdr">
+      <div class="test-top">
+        <div class="comp-label"><div class="comp-badge" id="comp-badge"></div><span id="comp-name"></span></div>
+        <div class="q-counter" id="q-counter"></div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="steps" id="steps"></div>
+    </div>
+    <div id="q-zone"></div>
+    <button class="btn-next" id="btn-next" onclick="questionSuivante()">Question suivante →</button>
+  </div>
+</div>
+
+<!-- RÉSULTAT TEST -->
+<div data-page="result">
+  <nav class="sub-nav"><div class="sub-logo">FLE <em>2.0</em></div><button class="sub-back" onclick="showPage('accueil')">🏠 Accueil</button></nav>
+  <div class="result-wrap">
+    <div class="res-hero">
+      <h2>Ton niveau CECRL</h2>
+      <div style="font-size:13px;opacity:.8;margin-bottom:20px">Basé sur tes réponses aux 3 compétences</div>
+      <div class="res-level" id="res-level"></div>
+      <div class="res-level-name" id="res-level-name"></div>
+      <div class="res-scores" id="res-scores"></div>
+    </div>
+    <div class="disclaimer"><div style="font-size:20px;flex-shrink:0">⚠️</div><div class="disc-text"><strong>Ce résultat est une indication globale</strong>Pour confirmer ton niveau, une production écrite et orale est nécessaire. Commence par le niveau indiqué et ajuste selon ta progression.</div></div>
+    <div class="comp-results" id="comp-results"></div>
+    <div id="cta-result"></div>
+    <button class="btn-restart" onclick="recommencerTest()">🔄 Refaire le test</button>
+  </div>
+</div>
+
+<!-- PARCOURS A1 -->
+<div data-page="a1">
+  <nav class="sub-nav"><div class="sub-logo">FLE <em>2.0</em></div><button class="sub-back" onclick="showPage('accueil')">← Accueil</button></nav>
+  <div class="parc-wrap">
+    <div class="parc-hdr parc-hdr-a1">
+      <div class="parc-tag">Niveau A1 — Découverte</div>
+      <div class="parc-title" id="a1-titre">Objectif 1 · Se présenter</div>
+      <div class="parc-sub" id="a1-sub">CECRL · Peut se présenter et donner des informations personnelles simples</div>
+      <div class="parc-prog"><div class="parc-fill" id="a1-prog" style="width:0%"></div></div>
+      <div class="parc-lbl" id="a1-lbl">0 activité complétée</div>
+    </div>
+    <div class="obj-nav" id="a1-nav"></div>
+    <div id="a1-content"></div>
+  </div>
+</div>
+
+<!-- PARCOURS A2 -->
+<div data-page="a2">
+  <nav class="sub-nav"><div class="sub-logo">FLE <em>2.0</em></div><button class="sub-back" onclick="showPage('accueil')">← Accueil</button></nav>
+  <div class="parc-wrap">
+    <div class="parc-hdr parc-hdr-a2">
+      <div class="parc-tag">Niveau A2 — Intermédiaire</div>
+      <div class="parc-title" id="a2-titre">Objectif 1 · Raconter le passé</div>
+      <div class="parc-sub" id="a2-sub">CECRL · Peut raconter des événements passés et décrire des expériences</div>
+      <div class="parc-prog"><div class="parc-fill" id="a2-prog" style="width:0%"></div></div>
+      <div class="parc-lbl" id="a2-lbl">0 activité complétée</div>
+    </div>
+    <div class="obj-nav" id="a2-nav"></div>
+    <div id="a2-content"></div>
+  </div>
+</div>
+
+<script>
+// ============ NAVIGATION ============
+function showPage(p){
+  document.querySelectorAll('[data-page]').forEach(function(el){el.classList.remove('active');});
+  var t=document.querySelector('[data-page="'+p+'"]');
+  if(t){t.classList.add('active');window.scrollTo(0,0);}
+  if(p==='a1')setTimeout(function(){initP('a1');},10);
+  if(p==='a2')setTimeout(function(){initP('a2');},10);
+}
+function goTo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+// ============ DONNÉES A1 ============
+var D={
+a1:[
+{t:'Se présenter',s:'Peut se présenter et donner des informations personnelles simples',acts:[
+{type:'comp',ti:'Compréhension écrite · Une fiche de présentation',bg:'mb-b',ic:'📖',doc:{t:'Fiche de présentation',c:'Prénom : Yasmine\nNom : El Amrani\nÂge : 19 ans\nNationalité : marocaine\nVille : Fès\nProfession : étudiante en médecine\nLangues : arabe, français, anglais'},qs:[
+{q:'Quelle est la profession de Yasmine ?',os:['Professeure','Médecin','Étudiante en médecine','Infirmière'],a:2,f:'✅ Yasmine est étudiante en médecine.'},
+{q:'Dans quelle ville habite Yasmine ?',os:['Rabat','Casablanca','Marrakech','Fès'],a:3,f:'✅ Yasmine habite à Fès.'},
+{q:'Combien de langues parle Yasmine ?',os:['1','2','3','4'],a:2,f:'✅ Yasmine parle 3 langues : arabe, français et anglais.'}]},
+{type:'qcm',ti:'Activité linguistique · Les verbes être et avoir',bg:'mb-a',ic:'🔤',qs:[
+{q:'Quelle phrase est correcte ?',os:['Je es marocain.','Je suis marocain.','Je sont marocain.','Je sommes marocain.'],a:1,f:'✅ "Je suis" — conjugaison du verbe être à la 1ère personne du singulier.'},
+{q:'Comment dit-on son âge en français ?',os:['Je suis 20 ans.','J\'ai 20 ans.','Je fais 20 ans.','Je compte 20 ans.'],a:1,f:'✅ En français, on utilise "avoir" pour l\'âge : j\'ai 20 ans.'},
+{q:'Quelle est la bonne formule pour se présenter ?',os:['Je m\'appelle Leila et j\'ai 18 ans.','Je suis appelle Leila.','Mon appelle est Leila.','J\'appelle Leila.'],a:0,f:'✅ "Je m\'appelle" est la formule correcte pour donner son prénom.'}]},
+{type:'vf',ti:'Compréhension écrite · Un message de présentation',bg:'mb-b',ic:'📖',doc:{t:'Message sur un forum',c:'Bonjour à tous !\nJe m\'appelle Omar. J\'ai 22 ans et je suis marocain. J\'habite à Agadir, une belle ville au bord de la mer. Je suis étudiant en informatique à l\'université Ibn Zohr. J\'apprends le français depuis deux ans. J\'aime la musique, le football et les voyages.'},es:[
+{e:'Omar a 22 ans.',r:true,x:'✅ Omar dit "J\'ai 22 ans."'},
+{e:'Omar habite à Casablanca.',r:false,x:'❌ Omar habite à Agadir, pas à Casablanca.'},
+{e:'Omar étudie l\'informatique.',r:true,x:'✅ Omar est "étudiant en informatique".'},
+{e:'Omar apprend le français depuis 5 ans.',r:false,x:'❌ Omar apprend le français depuis deux ans.'}]},
+{type:'assoc',ti:'Lexique · Les informations personnelles',bg:'mb-g',ic:'🧩',intro:'Associe chaque question à la bonne réponse.',ps:[
+{g:'Comment tu t\'appelles ?',d:'Je m\'appelle Sofia.'},
+{g:'Tu as quel âge ?',d:'J\'ai 17 ans.'},
+{g:'Tu es d\'où ?',d:'Je suis de Tanger.'},
+{g:'Tu fais quoi ?',d:'Je suis lycéen.'}]}
+]},
+{t:'La famille',s:'Peut nommer les membres de la famille et les décrire simplement',acts:[
+{type:'comp',ti:'Compréhension écrite · Une présentation de famille',bg:'mb-b',ic:'📖',doc:{t:'La famille Benali',c:'Mohamed et Fatima sont mariés. Ils ont trois enfants : Youssef (25 ans), Nadia (21 ans) et Hamza (16 ans).\nYoussef est marié avec Sara. Ils ont une fille, Lina (2 ans).\nNadia est étudiante. Hamza est lycéen.'},qs:[
+{q:'Combien d\'enfants ont Mohamed et Fatima ?',os:['1','2','3','4'],a:2,f:'✅ Mohamed et Fatima ont 3 enfants : Youssef, Nadia et Hamza.'},
+{q:'Quel est le métier de Nadia ?',os:['Professeure','Étudiante','Lycéenne','Mariée'],a:1,f:'✅ Nadia est étudiante.'},
+{q:'Comment s\'appelle la fille de Youssef ?',os:['Fatima','Sara','Nadia','Lina'],a:3,f:'✅ La fille de Youssef s\'appelle Lina.'}]},
+{type:'qcm',ti:'Lexique · Les membres de la famille',bg:'mb-a',ic:'🔤',qs:[
+{q:'Le frère de mon père, c\'est mon…',os:['cousin','oncle','grand-père','neveu'],a:1,f:'✅ Le frère de ton père est ton oncle.'},
+{q:'La fille de mes parents, c\'est ma…',os:['nièce','cousine','sœur','tante'],a:2,f:'✅ La fille de tes parents est ta sœur.'},
+{q:'Les parents de mes parents sont mes…',os:['oncles','cousins','grands-parents','beaux-parents'],a:2,f:'✅ Les parents de tes parents sont tes grands-parents.'}]},
+{type:'vf',ti:'Compréhension · Vrai ou faux ?',bg:'mb-b',ic:'☑️',doc:{t:'Présentation de famille',c:'Dans ma famille, nous sommes cinq : mon père Ali, ma mère Khadija, mes deux frères Mehdi et Saad, et moi. Mon père est ingénieur et ma mère est médecin. Mes frères sont encore au lycée. Nous habitons tous ensemble à Oujda.'},es:[
+{e:'La famille compte 5 personnes.',r:true,x:'✅ "nous sommes cinq".'},
+{e:'Le père est médecin.',r:false,x:'❌ Le père est ingénieur. C\'est la mère qui est médecin.'},
+{e:'La famille habite à Oujda.',r:true,x:'✅ "Nous habitons tous ensemble à Oujda."'}]},
+{type:'trous',ti:'Activité linguistique · Les adjectifs possessifs',bg:'mb-a',ic:'✍️',intro:'Complète avec "mon", "ma", "mes", "son" ou "sa".',ph:[
+{av:"C'est ",ap:' mère.',an:'ma',in:"C'est _____ mère."},
+{av:"J'aime ",ap:' père.',an:'mon',in:"J'aime _____ père."},
+{av:'Elle adore ',ap:' sœur.',an:'sa',in:'Elle adore _____ sœur.'},
+{av:'Il a deux ',ap:' sœurs.',an:'ses',in:'Il a deux _____ sœurs.'}]}
+]},
+{t:'La ville et les lieux',s:'Peut nommer les lieux courants et demander une direction simple',acts:[
+{type:'comp',ti:'Compréhension écrite · Description d\'un quartier',bg:'mb-b',ic:'📖',doc:{t:'Mon quartier',c:'Mon quartier s\'appelle Hay Riad. C\'est un quartier calme à Rabat. Il y a une grande mosquée, deux supermarchés, une pharmacie et un parc. L\'école est à 5 minutes à pied. La gare est loin — il faut prendre le bus.'},qs:[
+{q:'Comment est décrit le quartier ?',os:['Bruyant','Calme','Dangereux','Loin'],a:1,f:'✅ Le quartier est décrit comme "calme".'},
+{q:'Qu\'est-ce qu\'il y a dans ce quartier ?',os:['Un hôpital','Une mosquée et une pharmacie','Un cinéma','Une gare'],a:1,f:'✅ Il y a une grande mosquée et une pharmacie (entre autres).'},
+{q:'Comment peut-on aller à la gare ?',os:['À pied','En voiture seulement','En bus','En vélo'],a:2,f:'✅ Il faut prendre le bus pour aller à la gare.'}]},
+{type:'assoc',ti:'Lexique · Les lieux de la ville',bg:'mb-g',ic:'🧩',intro:'Associe chaque lieu à sa description.',ps:[
+{g:'La pharmacie',d:'On achète des médicaments.'},
+{g:'La bibliothèque',d:'On lit et on emprunte des livres.'},
+{g:'La boulangerie',d:'On achète du pain.'},
+{g:'La poste',d:'On envoie des lettres et des colis.'}]},
+{type:'qcm',ti:'Activité linguistique · Les prépositions de lieu',bg:'mb-a',ic:'🔤',qs:[
+{q:'La pharmacie est _____ la boulangerie.',os:['dans','en face de','depuis','parce que'],a:1,f:'✅ "En face de" indique que deux lieux se font face.'},
+{q:'L\'école est _____ le parc et la mosquée.',os:['entre','sous','depuis','par'],a:0,f:'✅ "Entre" signifie qu\'un lieu est au milieu de deux autres.'},
+{q:'La gare est _____ la ville.',os:['dans','au centre de','loin de','sur'],a:2,f:'✅ "Loin de" indique une grande distance.'}]},
+{type:'vf',ti:'Compréhension · Une annonce immobilière',bg:'mb-b',ic:'☑️',doc:{t:'Annonce — Appartement à louer',c:'Appartement à louer — Quartier Agdal, Rabat\n4 pièces, 120 m²\nProche des commerces (supermarché à 2 min à pied)\nBus n°14 devant la maison\nLoyer : 6 000 DH/mois\nContactez M. Idrissi au : 06 61 23 45 67'},es:[
+{e:'L\'appartement est à Casablanca.',r:false,x:'❌ L\'appartement est à Rabat (quartier Agdal).'},
+{e:'Il y a un supermarché tout près.',r:true,x:'✅ Oui, le supermarché est à 2 minutes à pied.'},
+{e:'Le loyer est de 5 000 DH.',r:false,x:'❌ Le loyer est de 6 000 DH, pas 5 000.'}]}
+]},
+{t:'Nourriture et repas',s:'Peut nommer les aliments et commander un repas simple',acts:[
+{type:'comp',ti:'Compréhension écrite · Un menu de restaurant',bg:'mb-b',ic:'📖',doc:{t:'Menu du restaurant "Chez Fatima"',c:'ENTRÉES :\n- Soupe de légumes : 15 DH\n- Salade marocaine : 20 DH\n\nPLATS PRINCIPAUX :\n- Tajine poulet-citron : 65 DH\n- Couscous aux légumes : 55 DH\n- Pastilla au poulet : 70 DH\n\nDESSERTS :\n- Cornes de gazelle : 25 DH\n\nBOISSONS : Thé à la menthe, jus d\'orange, eau'},qs:[
+{q:'Quel est le plat le moins cher ?',os:['Soupe de légumes','Tajine poulet','Couscous','Pastilla'],a:0,f:'✅ La soupe de légumes est le plat le moins cher à 15 DH.'},
+{q:'Combien coûte le couscous ?',os:['55 DH','65 DH','70 DH','45 DH'],a:0,f:'✅ Le couscous aux légumes coûte 55 DH.'},
+{q:'Quelle boisson chaude est proposée ?',os:['Café','Thé à la menthe','Chocolat chaud','Infusion'],a:1,f:'✅ Le thé à la menthe est la seule boisson chaude.'}]},
+{type:'assoc',ti:'Lexique · Les catégories d\'aliments',bg:'mb-g',ic:'🧩',intro:'Associe chaque aliment à sa catégorie.',ps:[
+{g:'Le poulet',d:'La viande'},
+{g:'La pomme',d:'Les fruits'},
+{g:'La carotte',d:'Les légumes'},
+{g:'Le pain',d:'Les céréales'}]},
+{type:'qcm',ti:'Activité linguistique · Les articles partitifs',bg:'mb-a',ic:'🔤',qs:[
+{q:'Je mange _____ pain le matin.',os:['un','du','le','de'],a:1,f:'✅ "Du" est l\'article partitif masculin — quantité indéfinie.'},
+{q:'Elle boit _____ eau après le sport.',os:['une','de l\'','des','le'],a:1,f:'✅ "De l\'" s\'utilise devant les mots commençant par une voyelle.'},
+{q:'Il y a _____ légumes dans la soupe.',os:['du','de la','des','un'],a:2,f:'✅ "Des" est l\'article partitif pluriel.'}]},
+{type:'vf',ti:'Compréhension · Des habitudes alimentaires',bg:'mb-b',ic:'☑️',doc:{t:'Mon alimentation',c:'Je m\'appelle Zineb. Le matin, je mange du pain avec du beurre et je bois du lait. À midi, je mange à la cantine de l\'université. Le soir, je mange en famille. Ma mère prépare souvent du couscous le vendredi. Je ne mange pas de porc car je suis musulmane.'},es:[
+{e:'Zineb boit du café le matin.',r:false,x:'❌ Zineb boit du lait, pas du café.'},
+{e:'Zineb mange à l\'université à midi.',r:true,x:'✅ Elle mange à la cantine de l\'université.'},
+{e:'Le couscous est préparé le vendredi.',r:true,x:'✅ "Ma mère prépare souvent du couscous le vendredi."'}]}
+]},
+{t:"L'heure et les horaires",s:"Peut comprendre et donner l'heure, décrire ses horaires",acts:[
+{type:'comp',ti:"Compréhension écrite · Un emploi du temps",bg:'mb-b',ic:'📖',doc:{t:"Emploi du temps — Semaine de Mehdi",c:'LUNDI : 8h-10h Mathématiques / 10h-12h Français / 14h-16h Informatique\nMARDI : 9h-11h Anglais / 14h-18h Stage\nMERCREDI : Libre\nJEUDI : 8h-12h Cours / 14h-16h Travaux dirigés\nVENDREDI : 9h-11h Cours / Après-midi libre'},qs:[
+{q:'Quel cours Mehdi a-t-il le lundi à 8h ?',os:['Français','Mathématiques','Informatique','Anglais'],a:1,f:'✅ Le lundi à 8h, Mehdi a cours de Mathématiques.'},
+{q:'Quel jour Mehdi est-il libre tout l\'après-midi ?',os:['Lundi','Mardi','Vendredi','Jeudi'],a:2,f:'✅ Le vendredi, Mehdi est libre l\'après-midi.'},
+{q:'Quand Mehdi fait-il son stage ?',os:['Le lundi','Le mardi après-midi','Le mercredi','Le jeudi'],a:1,f:'✅ Mehdi fait son stage le mardi de 14h à 18h.'}]},
+{type:'qcm',ti:"Activité linguistique · L'heure en français",bg:'mb-a',ic:'🔤',qs:[
+{q:'"Il est quatorze heures trente." En français courant, c\'est…',os:["Il est deux heures et demie de l'après-midi.","Il est deux heures moins le quart.","Il est trois heures.","Il est midi et demi."],a:0,f:'✅ 14h30 = deux heures et demie de l\'après-midi.'},
+{q:'"Il est neuf heures moins le quart." C\'est…',os:['9h15','8h45','8h15','9h45'],a:1,f:'✅ "Moins le quart" = moins 15 minutes. 9h - 15min = 8h45.'},
+{q:'Quelle est la bonne réponse à "À quelle heure tu te lèves ?" ?',os:['Je me lève à sept heures du matin.','Je me lève depuis sept heures.','Je suis levé à sept.','Je lève à sept heures.'],a:0,f:'✅ "Je me lève à sept heures du matin" est la réponse correcte.'}]},
+{type:'trous',ti:"Activité linguistique · Les expressions de temps",bg:'mb-a',ic:'✍️',intro:"Complète avec 'à', 'de', 'vers', 'pendant' ou 'jusqu'à'.",ph:[
+{av:'Je travaille ',ap:' 8h à 17h.',an:'de',in:'Je travaille _____ 8h à 17h.'},
+{av:'Le cours commence ',ap:' 9h.',an:'à',in:'Le cours commence _____ 9h.'},
+{av:"J'étudie ",ap:' 2 heures le soir.',an:'pendant',in:"J'étudie _____ 2 heures le soir."},
+{av:"J'arrive ",ap:' 10 heures (approximativement).',an:'vers',in:"J'arrive _____ 10 heures."}]},
+{type:'vf',ti:"Compréhension · Un message sur les horaires",bg:'mb-b',ic:'☑️',doc:{t:'Message WhatsApp',c:'Salut ! Le cinéma ouvre à 14h le week-end. La séance commence à 15h30 et dure 1h45. Donc on sort vers 17h15. Le restaurant ferme à 23h. On a le temps de dîner après ! Tu es libre samedi ?'},es:[
+{e:'Le cinéma ouvre à 15h.',r:false,x:'❌ Le cinéma ouvre à 14h, pas à 15h.'},
+{e:'Le film dure moins de 2 heures.',r:true,x:'✅ Le film dure 1h45, donc moins de 2 heures.'},
+{e:'Le restaurant ferme avant minuit.',r:true,x:'✅ Le restaurant ferme à 23h, donc avant minuit.'}]}
+]},
+{t:'Les sports et loisirs',s:'Peut parler de ses activités préférées et exprimer ses goûts',acts:[
+{type:'comp',ti:'Compréhension écrite · Un profil sportif',bg:'mb-b',ic:'📖',doc:{t:'Profil — Application sportive',c:'Utilisateur : Salma R.\nÂge : 24 ans · Ville : Tanger\nActivités :\n- Natation (3 fois par semaine)\n- Yoga (tous les matins, 30 min)\n- Randonnée (1 fois par mois)\nObjectif : rester en forme et réduire le stress'},qs:[
+{q:'Combien de fois par semaine Salma nage-t-elle ?',os:['1 fois','2 fois','3 fois','Tous les jours'],a:2,f:'✅ Salma nage 3 fois par semaine.'},
+{q:'Pourquoi Salma fait-elle du sport ?',os:['Pour maigrir','Pour rester en forme et réduire le stress','Pour gagner des compétitions','Pour rencontrer des amis'],a:1,f:'✅ Son objectif est "rester en forme et réduire le stress".'},
+{q:'Quelle activité Salma fait-elle tous les matins ?',os:['La natation','La randonnée','Le yoga','Le football'],a:2,f:'✅ Salma fait du yoga tous les matins.'}]},
+{type:'assoc',ti:'Lexique · Les activités et les lieux',bg:'mb-g',ic:'🧩',intro:'Associe chaque activité à son lieu.',ps:[
+{g:'La natation',d:'La piscine'},
+{g:'Le football',d:'Le stade'},
+{g:'La lecture',d:'La bibliothèque'},
+{g:'Le cinéma',d:'La salle de cinéma'}]},
+{type:'qcm',ti:'Activité linguistique · Exprimer ses goûts',bg:'mb-a',ic:'🔤',qs:[
+{q:'Pour exprimer un goût très fort, on utilise…',os:["J'aime…","J'adore…","Je préfère…","Je n'aime pas…"],a:1,f:'✅ "J\'adore" exprime un goût très fort, plus intense que "j\'aime".'},
+{q:'"Je n\'aime _____ le sport." Complète.',os:['pas du tout','jamais','pas','plus'],a:2,f:'✅ "Je n\'aime pas" est la négation standard.'},
+{q:'Quelle phrase exprime une préférence ?',os:["J'aime le football.","Je préfère le tennis au football.","Je fais du sport.","Le sport est bien."],a:1,f:'✅ "Je préfère A à B" exprime qu\'on aime A plus que B.'}]},
+{type:'vf',ti:'Compréhension · Un post de réseau social',bg:'mb-b',ic:'☑️',doc:{t:'Post Instagram',c:"Aujourd'hui, j'ai participé à ma première randonnée dans les montagnes du Rif ! 15 km en 4 heures. C'était difficile mais magnifique. J'ai rencontré des gens sympas et on a mangé ensemble en haut. Je recommande cette expérience à tout le monde ! 🏔️🇲🇦"},es:[
+{e:"C'était la première randonnée de cette personne.",r:true,x:'✅ Elle dit "ma première randonnée".'},
+{e:'La randonnée a duré plus de 4 heures.',r:false,x:'❌ La randonnée a duré exactement 4 heures.'},
+{e:'La personne a mangé seule au sommet.',r:false,x:'❌ Elle a mangé avec des gens qu\'elle a rencontrés.'}]}
+]},
+{t:'La météo et les saisons',s:"Peut comprendre et décrire le temps qu'il fait",acts:[
+{type:'comp',ti:'Compréhension écrite · Un bulletin météo',bg:'mb-b',ic:'📖',doc:{t:'Météo Maroc — Vendredi',c:'RABAT : Ensoleillé, 22°C. Vent léger.\nCASABLANCA : Nuageux le matin, soleil l\'après-midi. 20°C.\nMARRAKECH : Très chaud, 35°C. Ciel clair.\nFÈS : Orages l\'après-midi. 18-24°C.\nAGADIR : Idéal pour la plage ! 26°C, soleil toute la journée.\nTANGER : Brumeux le matin, vent fort. 17°C.'},qs:[
+{q:'Quelle ville est la plus chaude ce vendredi ?',os:['Rabat','Casablanca','Marrakech','Agadir'],a:2,f:'✅ Marrakech est la plus chaude avec 35°C.'},
+{q:'Dans quelle ville y a-t-il des orages ?',os:['Tanger','Fès','Rabat','Agadir'],a:1,f:'✅ Il y a des orages l\'après-midi à Fès.'},
+{q:'Quelle ville est recommandée pour la plage ?',os:['Rabat','Casablanca','Tanger','Agadir'],a:3,f:'✅ Agadir est "idéal pour la plage".'}]},
+{type:'qcm',ti:'Lexique · La météo et les saisons',bg:'mb-a',ic:'🔤',qs:[
+{q:'Quand dit-on "Il fait froid" ?',os:['En été','Au printemps','En hiver','En automne'],a:2,f:'✅ On dit généralement "Il fait froid" en hiver.'},
+{q:'Comment appelle-t-on la saison entre l\'hiver et l\'été ?',os:["L'automne","Le printemps","La saison des pluies","La canicule"],a:1,f:'✅ Le printemps est entre l\'hiver et l\'été.'},
+{q:'"Il pleut" veut dire…',os:["Il y a du soleil","Il y a de la pluie","Il fait froid","Il y a du vent"],a:1,f:'✅ "Il pleut" = il y a de la pluie.'}]},
+{type:'trous',ti:'Activité linguistique · Décrire le temps',bg:'mb-a',ic:'✍️',intro:"Complète avec 'fait', 'y a', 'pleut', 'neige' ou 'est'.",ph:[
+{av:"Il ",ap:" chaud aujourd'hui.",an:'fait',in:"Il _____ chaud aujourd'hui."},
+{av:"Il ",ap:" beaucoup en hiver à Ifrane.",an:'neige',in:"Il _____ beaucoup en hiver à Ifrane."},
+{av:"Il y ",ap:" du vent près de la mer.",an:'a',in:"Il y _____ du vent près de la mer."},
+{av:"Le ciel ",ap:" nuageux ce matin.",an:'est',in:"Le ciel _____ nuageux ce matin."}]},
+{type:'vf',ti:'Compréhension · Un SMS sur la météo',bg:'mb-b',ic:'☑️',doc:{t:'SMS entre amis',c:'Salam ! Tu viens à la plage demain ? La météo dit qu\'il fait 28 degrés et pas de nuages. Parfait pour se baigner ! Mais jeudi il va pleuvoir toute la journée. RDV à 10h à la plage de Skhirat ?'},es:[
+{e:'Il fait 28 degrés demain.',r:true,x:'✅ "La météo dit qu\'il fait 28 degrés".'},
+{e:'Il va pleuvoir demain.',r:false,x:'❌ Il va pleuvoir jeudi, pas demain.'},
+{e:'Le rendez-vous est à 10h.',r:true,x:'✅ "RDV à 10h à la plage de Skhirat".'}]}
+]}
+],
+a2:[
+{t:'Raconter le passé',s:'Peut raconter des événements passés et décrire des expériences',acts:[
+{type:'comp',ti:'Compréhension écrite · Un récit de week-end',bg:'mb-b',ic:'📖',doc:{t:'Mon week-end à Chefchaouen',c:'Le week-end dernier, je suis allée à Chefchaouen avec mes amis. Nous avons pris le bus de Rabat le vendredi soir. Nous sommes arrivés vers 23h et nous avons dormi dans un petit hôtel dans la médina.\nLe samedi matin, nous avons visité les ruelles bleues et pris beaucoup de photos. L\'après-midi, nous avons mangé une tajine délicieuse. Le dimanche, nous sommes rentrés fatigués mais heureux !'},qs:[
+{q:'Comment les amis sont-ils allés à Chefchaouen ?',os:['En voiture','En train','En bus','À pied'],a:2,f:'✅ Ils ont pris le bus de Rabat.'},
+{q:'À quelle heure sont-ils arrivés ?',os:['À 20h','À 21h','À 22h','Vers 23h'],a:3,f:'✅ Ils sont arrivés vers 23h.'},
+{q:'Qu\'ont-ils fait le samedi matin ?',os:['Ils ont dormi.','Ils ont visité les ruelles bleues.','Ils ont mangé.','Ils sont rentrés.'],a:1,f:'✅ Le samedi matin, ils ont visité les ruelles bleues.'}]},
+{type:'qcm',ti:'Activité linguistique · Le passé composé',bg:'mb-a',ic:'🔤',qs:[
+{q:'Quel auxiliaire utilise-t-on avec "aller" au passé composé ?',os:['avoir','être','faire','aller'],a:1,f:'✅ "Aller" se conjugue avec "être" : je suis allé(e).'},
+{q:'Le participe passé de "prendre" est…',os:['prendé','pris','prend','prendu'],a:1,f:'✅ Le participe passé de "prendre" est "pris" : j\'ai pris.'},
+{q:'Quelle phrase est correcte ?',os:['Hier, je suis mangé au restaurant.','Hier, j\'ai mangé au restaurant.','Hier, je mange au restaurant.','Hier, j\'avais mangé.'],a:1,f:'✅ "J\'ai mangé" = passé composé avec "avoir". "Manger" ne se conjugue pas avec "être".'}]},
+{type:'trous',ti:'Activité linguistique · Conjuguer au passé composé',bg:'mb-a',ic:'✍️',intro:'Conjugue les verbes au passé composé.',ph:[
+{av:'Hier, il ',ap:' (visiter) le musée.',an:'a visité',in:'Hier, il _____ le musée.'},
+{av:'Nous ',ap:' (partir) tôt le matin.',an:'sommes partis',in:'Nous _____ tôt le matin.'},
+{av:'Elle ',ap:' (finir) ses devoirs.',an:'a fini',in:'Elle _____ ses devoirs.'},
+{av:'Tu ',ap:' (voir) ce film ?',an:'as vu',in:'Tu _____ ce film ?'}]},
+{type:'vf',ti:'Compréhension · Un témoignage',bg:'mb-b',ic:'☑️',doc:{t:"Témoignage d'élève",c:"L'année dernière, j'ai participé à un concours de français au niveau régional. J'ai travaillé très dur pendant deux mois. Le jour du concours, j'étais stressé mais j'ai bien répondu. À la fin, j'ai gagné le deuxième prix ! Mon professeur était très fier."},es:[
+{e:"L'élève a participé à un concours de mathématiques.",r:false,x:"❌ C'était un concours de français."},
+{e:"L'élève a obtenu le premier prix.",r:false,x:'❌ Il a gagné le deuxième prix.'},
+{e:"L'élève a travaillé pendant deux mois.",r:true,x:'✅ "J\'ai travaillé très dur pendant deux mois."'}]}
+]},
+{t:'Les voyages',s:'Peut comprendre et donner des informations pratiques de voyage',acts:[
+{type:'comp',ti:'Compréhension écrite · Une offre de voyage',bg:'mb-b',ic:'📖',doc:{t:'Circuit Impérial — 7 jours',c:'CIRCUIT IMPERIAL — 7 JOURS\nVilles : Rabat, Fès, Meknès, Marrakech\nDépart : Chaque dimanche\nInclus : Bus climatisé, Hôtel 3★, Petit-déjeuner, Guide\nNon inclus : Déjeuners, Dîners, Entrées des monuments\nPrix : À partir de 1 200 DH/personne\nRéservation : au moins 3 jours avant'},qs:[
+{q:'Combien de villes le circuit comprend-il ?',os:['2','3','4','5'],a:2,f:'✅ Le circuit comprend 4 villes : Rabat, Fès, Meknès, Marrakech.'},
+{q:'Qu\'est-ce qui N\'est PAS inclus ?',os:['Le transport','L\'hôtel','Le petit-déjeuner','Les dîners'],a:3,f:'✅ Les dîners ne sont pas inclus.'},
+{q:'Quand faut-il réserver ?',os:['La veille','Le jour même','3 jours avant','1 semaine avant'],a:2,f:'✅ Il faut réserver au moins 3 jours avant le départ.'}]},
+{type:'qcm',ti:'Activité linguistique · Durée et fréquence',bg:'mb-a',ic:'🔤',qs:[
+{q:'Pour indiquer la durée d\'un voyage, on utilise…',os:['depuis','pendant','il y a','dès'],a:1,f:'✅ "Pendant" indique la durée : "pendant 7 jours".'},
+{q:'"Je voyage _____ deux ans." (action qui continue)',os:['depuis','pendant','il y a','pour'],a:0,f:'✅ "Depuis" indique une action commencée dans le passé qui continue.'},
+{q:'Comment dit-on qu\'on fait quelque chose régulièrement ?',os:['Je voyage une fois.','Je voyage souvent.','Je vais voyager.','J\'ai voyagé.'],a:1,f:'✅ "Souvent" indique une action régulière.'}]},
+{type:'assoc',ti:'Lexique · Le vocabulaire du voyage',bg:'mb-g',ic:'🧩',intro:'Associe chaque mot à sa définition.',ps:[
+{g:"L'itinéraire",d:'Le chemin prévu pour un voyage'},
+{g:"L'escale",d:'Un arrêt pendant un voyage'},
+{g:'Le visa',d:'Un document pour entrer dans un pays'},
+{g:'La douane',d:'Le contrôle à la frontière'}]},
+{type:'vf',ti:'Compréhension · Un email de voyage',bg:'mb-b',ic:'☑️',doc:{t:'Email à un ami',c:"Bonjour Karim,\nJe t'écris depuis Paris ! Je suis arrivé hier après un vol de 3 heures depuis Casablanca. Mon hôtel est près de la Tour Eiffel (120 euros la nuit !). Aujourd'hui j'ai visité le Louvre. Demain je pars à Lyon en TGV pour 2 jours, puis je rentre au Maroc samedi.\nYasin"},es:[
+{e:'Yasin est à Paris depuis deux jours.',r:false,x:"❌ Yasin est arrivé hier, donc depuis un jour seulement."},
+{e:"L'hôtel est situé près de la Tour Eiffel.",r:true,x:'✅ "Mon hôtel est près de la Tour Eiffel".'},
+{e:'Yasin rentre au Maroc le vendredi.',r:false,x:'❌ Yasin rentre samedi, pas vendredi.'}]}
+]},
+{t:"Les études",s:'Peut parler de sa scolarité et de ses projets',acts:[
+{type:'comp',ti:'Compréhension écrite · Une lettre de motivation',bg:'mb-b',ic:'📖',doc:{t:'Extrait de lettre de motivation',c:"Je m'appelle Inès Tahiri. J'ai 20 ans et j'ai obtenu mon baccalauréat avec mention Bien l'année dernière. Actuellement, je suis en première année de licence de langues à Rabat.\nJe souhaite intégrer votre programme d'échange car j'ai un niveau B2 en français et je veux améliorer mon expression orale."},qs:[
+{q:'Quel diplôme Inès a-t-elle obtenu ?',os:['La licence','Le master','Le baccalauréat','Le BTS'],a:2,f:'✅ Inès a obtenu son baccalauréat.'},
+{q:'Pourquoi veut-elle rejoindre le programme ?',os:['Pour voyager','Pour améliorer son expression orale','Pour trouver un travail','Pour apprendre une langue'],a:1,f:'✅ Elle veut améliorer son expression orale en français.'},
+{q:'Quel est son niveau en français ?',os:['A2','B1','B2','C1'],a:2,f:'✅ Elle dit "j\'ai un niveau B2 en français".'}]},
+{type:'qcm',ti:'Activité linguistique · Exprimer un projet',bg:'mb-a',ic:'🔤',qs:[
+{q:'Pour exprimer un projet futur, on peut utiliser…',os:['Je voulais faire...','Je vais faire...','J\'ai fait...','Je faisais...'],a:1,f:'✅ "Je vais + infinitif" (futur proche) exprime un projet futur.'},
+{q:'"J\'espère _____ médecin un jour."',os:['être','étant','d\'être','suis'],a:0,f:'✅ "J\'espère être" — après "espérer", on utilise l\'infinitif.'},
+{q:'Quelle phrase exprime un souhait ?',os:['Je travaille beaucoup.','J\'ai étudié.','Je voudrais devenir architecte.','Je suis étudiant.'],a:2,f:'✅ "Je voudrais" est le conditionnel — il exprime un souhait.'}]},
+{type:'trous',ti:'Activité linguistique · Le futur proche',bg:'mb-a',ic:'✍️',intro:'Conjugue les verbes au futur proche (aller + infinitif).',ph:[
+{av:'Demain, je ',ap:' à la bibliothèque. (étudier)',an:'vais étudier',in:'Demain, je _____ à la bibliothèque.'},
+{av:'Elle ',ap:' ses examens en juin. (passer)',an:'va passer',in:'Elle _____ ses examens en juin.'},
+{av:'Nous ',ap:' un nouveau cours. (commencer)',an:'allons commencer',in:'Nous _____ un nouveau cours.'},
+{av:'Ils ',ap:' leur diplôme. (obtenir)',an:'vont obtenir',in:'Ils _____ leur diplôme.'}]},
+{type:'vf',ti:"Compréhension · Un article sur les études à l'étranger",bg:'mb-b',ic:'☑️',doc:{t:"Les jeunes Marocains et les études à l'étranger",c:"De plus en plus de jeunes Marocains choisissent de faire leurs études à l'étranger. La France reste la destination préférée, suivie de l'Espagne et du Canada. Les principales motivations sont la qualité des formations et les débouchés professionnels. Le nombre d'étudiants marocains à l'étranger a augmenté de 15% ces dernières années."},es:[
+{e:"L'Espagne est la destination la plus populaire.",r:false,x:"❌ C'est la France qui est la destination préférée."},
+{e:"Le nombre d'étudiants Marocains à l'étranger a augmenté.",r:true,x:'✅ Il a augmenté de 15%.'},
+{e:"Les débouchés professionnels sont une motivation importante.",r:true,x:"✅ C'est l'une des motivations principales."}]}
+]},
+{t:'Les émotions',s:'Peut exprimer ses émotions et parler de ses relations',acts:[
+{type:'comp',ti:'Compréhension écrite · Un journal intime',bg:'mb-b',ic:'📖',doc:{t:'Extrait de journal intime',c:"Mercredi 5 mars\nAujourd'hui j'ai eu une très bonne nouvelle : j'ai été accepté dans le programme d'échange à Lyon ! Je suis tellement heureux et fier. Ça fait six mois que je prépare ce dossier.\nMa mère était très émue. Mon père m'a dit qu'il était content mais je sens qu'il est inquiet."},qs:[
+{q:'Quelle est la bonne nouvelle ?',os:['Il a eu son examen.','Il a été accepté dans un programme d\'échange.','Il a trouvé un travail.','Il part en vacances.'],a:1,f:'✅ Il a été accepté dans le programme d\'échange à Lyon.'},
+{q:'Comment réagit la mère ?',os:['Elle est contente.','Elle est inquiète.','Elle est émue.','Elle est triste.'],a:2,f:'✅ La mère "était très émue".'},
+{q:'Depuis combien de temps prépare-t-il son dossier ?',os:['3 mois','6 mois','1 an','2 mois'],a:1,f:'✅ Il prépare ce dossier depuis six mois.'}]},
+{type:'assoc',ti:'Lexique · Les émotions',bg:'mb-g',ic:'🧩',intro:'Associe chaque émotion à la situation correspondante.',ps:[
+{g:'La joie',d:'Recevoir un bon résultat'},
+{g:'La tristesse',d:'Perdre un ami'},
+{g:'La peur',d:"Voir un film d'horreur"},
+{g:'La fierté',d:'Réussir un défi difficile'}]},
+{type:'qcm',ti:'Activité linguistique · Exprimer ses émotions',bg:'mb-a',ic:'🔤',qs:[
+{q:'"Je suis _____ de te voir !" (joie)',os:['triste','inquiet','ravi','déçu'],a:2,f:'✅ "Ravi(e)" signifie très content, très heureux.'},
+{q:'Quelle phrase exprime la déception ?',os:['Je suis fou de joie !','Je suis vraiment déçu de ce résultat.','J\'ai peur.','Je me sens bien.'],a:1,f:'✅ "Déçu" exprime la déception.'},
+{q:'Comment exprime-t-on l\'inquiétude ?',os:['Je me sens en pleine forme.','Je suis très heureux.','Je m\'inquiète pour toi.','Je suis surpris.'],a:2,f:'✅ "Je m\'inquiète pour..." exprime l\'inquiétude.'}]},
+{type:'vf',ti:'Compréhension · Un message à un ami',bg:'mb-b',ic:'☑️',doc:{t:'Message WhatsApp',c:"Salam Nour ! Je voulais te dire que j'ai pensé à toi. Tu m'as dit que tu avais des problèmes avec tes études et ça m'inquiète. Je sais que tu traverses une période difficile. Si tu as besoin de parler, je suis là. On peut se retrouver au café ce weekend ? Bisous, Hind"},es:[
+{e:'Hind est inquiète pour Nour.',r:true,x:"✅ Elle dit 'ça m'inquiète' en parlant des problèmes de Nour."},
+{e:'Nour a des problèmes de santé.',r:false,x:'❌ Nour a des problèmes avec ses études.'},
+{e:'Hind propose de se retrouver ce weekend.',r:true,x:"✅ Elle propose 'se retrouver au café ce weekend'."}]}
+]},
+{t:"L'environnement",s:'Peut comprendre et parler des questions environnementales simples',acts:[
+{type:'comp',ti:"Compréhension écrite · Un article sur l'environnement",bg:'mb-b',ic:'📖',doc:{t:'Maroc : vers un pays plus vert',c:"Le Maroc fait des efforts importants pour protéger l'environnement. Le pays a interdit les sacs plastiques en 2016 et développe les énergies renouvelables. La centrale solaire de Ouarzazate est l'une des plus grandes du monde.\nÀ Marrakech, des jeunes ont créé une association pour nettoyer les plages. Chaque mois, ils organisent des opérations avec des centaines de bénévoles."},qs:[
+{q:'Quand le Maroc a-t-il interdit les sacs plastiques ?',os:['2010','2014','2016','2020'],a:2,f:'✅ Le Maroc a interdit les sacs plastiques en 2016.'},
+{q:'Où se trouve la grande centrale solaire ?',os:['Rabat','Casablanca','Marrakech','Ouarzazate'],a:3,f:'✅ La centrale solaire est à Ouarzazate.'},
+{q:'Que font les jeunes de Marrakech ?',os:['Ils plantent des arbres.','Ils nettoient les plages.','Ils construisent des panneaux solaires.','Ils recyclent.'],a:1,f:'✅ Ils nettoient les plages et sensibilisent les habitants.'}]},
+{type:'assoc',ti:"Lexique · L'environnement",bg:'mb-g',ic:'🧩',intro:'Associe chaque mot à sa définition.',ps:[
+{g:'Le recyclage',d:'Transformer les déchets en nouvelles ressources'},
+{g:'La pollution',d:"La contamination de l'air, de l'eau ou du sol"},
+{g:"L'énergie renouvelable",d:"L'énergie du soleil, du vent ou de l'eau"},
+{g:'La déforestation',d:'La destruction des forêts'}]},
+{type:'qcm',ti:"Activité linguistique · L'imparfait",bg:'mb-a',ic:'🔤',qs:[
+{q:"L'imparfait s'utilise pour…",os:['Une action terminée précise','Une description ou habitude passée','Une action future','Un ordre'],a:1,f:"✅ L'imparfait décrit une situation, une habitude ou une action continue dans le passé."},
+{q:'"Avant, il _____ (polluer) beaucoup ici."',os:["a pollué","polluait","pollue","polluera"],a:1,f:'✅ "Avant" + description = imparfait : "polluait".'},
+{q:'Quelle phrase est correcte ?',os:["Quand j'étais enfant, je jouais dehors.","Quand j'ai été enfant, je jouais dehors.","Quand j'étais enfant, j'ai joué dehors.","Quand j'ai été enfant, j'ai joué dehors."],a:0,f:"✅ Pour une habitude passée : imparfait + imparfait."}]},
+{type:'vf',ti:'Compréhension · Les gestes écologiques',bg:'mb-b',ic:'☑️',doc:{t:'Adopter les bons gestes',c:"Protéger l'environnement commence par des petits gestes quotidiens. Éteindre les lumières, prendre des douches courtes et utiliser les transports en commun réduisent notre empreinte carbone. Il n'est pas nécessaire de faire de grands sacrifices."},es:[
+{e:"Il faut faire de grands sacrifices pour protéger l'environnement.",r:false,x:'❌ Le texte dit qu\'il "n\'est pas nécessaire de faire de grands sacrifices".'},
+{e:'Prendre les transports en commun est un geste écologique.',r:true,x:'✅ Oui, c\'est mentionné comme exemple.'},
+{e:"L'empreinte carbone augmente avec ces gestes.",r:false,x:'❌ Ces actions "réduisent" notre empreinte carbone.'}]}
+]},
+{t:'La santé',s:'Peut décrire des symptômes et comprendre des conseils de santé',acts:[
+{type:'comp',ti:"Compréhension écrite · Une ordonnance médicale",bg:'mb-b',ic:'📖',doc:{t:'Ordonnance — Dr. Berrada',c:"Patient : M. Younes, 35 ans\nDiagnostic : Angine\n\nTraitement :\n1. AMOXICILLINE 500mg — 3 fois par jour pendant 7 jours (pendant les repas)\n2. IBUPROFÈNE 400mg — en cas de fièvre (max 3 fois par jour)\n3. Repos recommandé 2 jours\n4. Boire beaucoup d'eau\n\nContrôle dans 8 jours si pas d'amélioration."},qs:[
+{q:'De quoi souffre M. Younes ?',os:['Un rhume','Une angine','La grippe','Une bronchite'],a:1,f:"✅ Le diagnostic est 'Angine'."},
+{q:'Combien de fois par jour doit-il prendre l\'amoxicilline ?',os:['1 fois','2 fois','3 fois','4 fois'],a:2,f:'✅ Il doit prendre l\'amoxicilline 3 fois par jour.'},
+{q:'Quand doit-il revoir le médecin ?',os:['Dans 3 jours','Dans 5 jours','Dans 7 jours','Dans 8 jours si pas d\'amélioration'],a:3,f:'✅ Il doit revenir dans 8 jours s\'il n\'y a pas d\'amélioration.'}]},
+{type:'qcm',ti:'Lexique et grammaire · La santé',bg:'mb-a',ic:'🔤',qs:[
+{q:'"J\'ai mal _____ gorge."',os:['de la','à la','dans la','sur la'],a:1,f:'✅ On dit "avoir mal à" + partie du corps : j\'ai mal à la gorge.'},
+{q:'Quel conseil pour une fièvre ?',os:['Boire du café.','Faire du sport.','Prendre un médicament et se reposer.','Manger plus.'],a:2,f:'✅ Pour la fièvre, on recommande un médicament et le repos.'},
+{q:'Quelle phrase décrit un symptôme ?',os:['Je me sens très bien.','J\'ai de la fièvre et mal à la tête.','Je suis en bonne santé.','Je fais du sport.'],a:1,f:'✅ "Avoir de la fièvre" et "avoir mal à la tête" sont des symptômes.'}]},
+{type:'trous',ti:'Activité linguistique · Les conseils avec "il faut"',bg:'mb-a',ic:'✍️',intro:'Complète ces conseils de santé.',ph:[
+{av:"Il faut ",ap:" beaucoup d'eau.",an:'boire',in:"Il faut _____ beaucoup d'eau."},
+{av:"Il faut ",ap:" du sport régulièrement.",an:'faire',in:"Il faut _____ du sport régulièrement."},
+{av:"Il ne faut pas ",ap:" quand on est malade.",an:'sortir',in:"Il ne faut pas _____ quand on est malade."},
+{av:"Il faut bien ",ap:" la nuit.",an:'dormir',in:"Il faut bien _____ la nuit."}]},
+{type:'vf',ti:'Compréhension · Un article sur le sommeil',bg:'mb-b',ic:'☑️',doc:{t:'Bien dormir pour mieux vivre',c:"Le sommeil est essentiel. Les experts recommandent 7 à 9 heures par nuit. Dormir moins de 6 heures augmente les risques de maladies. Pour mieux dormir, il est conseillé d'éviter les écrans une heure avant le coucher et de ne pas boire de café le soir."},es:[
+{e:'Il faut dormir au moins 10 heures par nuit.',r:false,x:'❌ Les experts recommandent 7 à 9 heures, pas 10.'},
+{e:'Les écrans peuvent nuire au sommeil.',r:true,x:'✅ On conseille "d\'éviter les écrans une heure avant le coucher".'},
+{e:'Le café le soir aide à bien dormir.',r:false,x:'❌ Il est conseillé de ne pas boire de café le soir.'}]}
+]}
+]};
+
+// ============ MOTEUR PARCOURS ============
+var P={a1:{idx:0,sc:{},vfD:{},vfS:{},mDone:{},mSel:{}},a2:{idx:0,sc:{},vfD:{},vfS:{},mDone:{},mSel:{}}};
+var qcmDone={};
+
+function initP(lv){
+  if(document.getElementById(lv+'-nav').innerHTML!=='')return;
+  var data=D[lv];
+  document.getElementById(lv+'-nav').innerHTML=data.map(function(o,i){
+    return '<div class="obj-chip'+(i===0?' active':'')+'" id="chip-'+lv+'-'+i+'" onclick="goObj(\''+lv+'\','+i+')">'+( i+1)+'. '+o.t+'</div>';
+  }).join('');
+  renderObj(lv,0);
+}
+
+function goObj(lv,idx){
+  P[lv].idx=idx;P[lv].sc={};P[lv].vfD={};P[lv].vfS={};P[lv].mDone={};P[lv].mSel={};
+  document.querySelectorAll('[id^="chip-'+lv+'-"]').forEach(function(c){c.classList.remove('active');});
+  var ch=document.getElementById('chip-'+lv+'-'+idx);if(ch)ch.classList.add('active');
+  renderObj(lv,idx);window.scrollTo(0,0);
+}
+
+function renderObj(lv,idx){
+  var obj=D[lv][idx];
+  var t=document.getElementById(lv+'-titre');if(t)t.textContent='Objectif '+(idx+1)+' · '+obj.t;
+  var s=document.getElementById(lv+'-sub');if(s)s.textContent='CECRL · '+obj.s;
+  majProg(lv,0,obj.acts.length);
+  var html='';
+  obj.acts.forEach(function(act,ai){html+=buildAct(lv,idx,ai,act);});
+  html+='<div class="module"><div class="mod-head"><div class="mod-icon">🏆</div><div><div class="mod-title">Bilan · '+obj.t+'</div></div></div><div class="mod-body"><div class="score-box"><div class="score-circle" id="'+lv+'-sc">0/'+obj.acts.length+'</div><div><div style="font-size:12px;color:#888">Activités complétées</div><div style="font-size:14px;font-weight:600;color:#1a1a2e" id="'+lv+'-sv">Complete les activités pour voir ton score</div></div></div></div></div>';
+  var isLast=idx===D[lv].length-1;
+  var nextLv=lv==='a1'?'a2':'accueil';
+  html+='<div class="nav-suiv"><div class="ns-title">'+(isLast?'🎉 Objectif terminé !':'Objectif '+(idx+1)+' terminé ?')+'</div><div class="ns-sub">'+(isLast?'Tu as complété tous les objectifs !':'Continue avec : '+D[lv][idx+1].t)+'</div>';
+  if(isLast){html+='<button class="btn-suiv" onclick="showPage(\''+nextLv+'\')">→ '+(lv==='a1'?'Passer au niveau A2':'Retour à l\'accueil')+'</button>';}
+  else{html+='<button class="btn-suiv" onclick="goObj(\''+lv+'\','+(idx+1)+')">→ Suivant · '+D[lv][idx+1].t+'</button>';}
+  html+='<button class="btn-home" onclick="showPage(\'accueil\')">Retour à l\'accueil</button></div>';
+  var c=document.getElementById(lv+'-content');if(c)c.innerHTML=html;
+}
+
+function buildAct(lv,oi,ai,act){
+  var id=lv+'-'+oi+'-'+ai;
+  var labs={comp:'Compréhension écrite',qcm:'QCM linguistique',trous:'Texte à trous',vf:'Vrai / Faux',assoc:'Association'};
+  var html='<div class="module"><div class="mod-head"><div class="mod-icon">'+act.ic+'</div><div><div class="mod-title">'+act.ti+'</div></div><span class="mod-badge '+act.bg+'">'+(labs[act.type]||act.type)+'</span></div><div class="mod-body">';
+  if(act.type==='comp'||act.type==='vf'){
+    if(act.doc)html+='<div class="doc-box"><div class="doc-lbl">'+act.doc.t+'</div>'+act.doc.c.replace(/\n/g,'<br>')+'</div>';
+  }
+  if(act.type==='comp'||act.type==='qcm'){
+    act.qs.forEach(function(q,qi){
+      html+='<div style="margin-bottom:16px"><div style="font-size:14px;font-weight:500;color:#1a1a2e;margin-bottom:10px;line-height:1.6">'+(qi+1)+'. '+q.q+'</div>';
+      html+='<div class="qcm-opts" id="opts-'+id+'-'+qi+'">';
+      q.os.forEach(function(o,oi2){html+='<button class="qcm-opt" onclick="ckQCM(\''+id+'\','+qi+','+oi2+','+q.a+',\''+lv+'\','+oi+','+ai+','+act.qs.length+')"><span class="q-ltr">'+String.fromCharCode(65+oi2)+'</span>'+o+'</button>';});
+      html+='</div><div id="fb-'+id+'-'+qi+'"></div></div>';
+    });
+  } else if(act.type==='trous'){
+    html+='<div style="font-size:13px;color:#555;margin-bottom:12px">'+act.intro+'</div>';
+    html+='<div class="trous-txt">';
+    act.ph.forEach(function(p,pi){html+=p.av+'<input class="trou" id="tr-'+id+'-'+pi+'" data-ans="'+p.an+'" placeholder="…">'+p.ap+' ';});
+    html+='</div>';
+    html+='<div style="font-size:12px;color:#888;margin-bottom:8px">💡 Indices : '+act.ph.map(function(p){return p.in;}).join(' | ')+'</div>';
+    html+='<button class="btn-check" onclick="ckTrous(\''+id+'\',\''+lv+'\','+oi+','+ai+')">Vérifier mes réponses</button>';
+    html+='<div id="fb-trous-'+id+'"></div>';
+  } else if(act.type==='vf'){
+    act.es.forEach(function(en,ei){
+      html+='<div class="vf-stmt">'+en.e+'</div>';
+      html+='<div class="vf-row"><button class="vf-btn" id="vfv-'+id+'-'+ei+'" onclick="ckVF(\''+id+'\','+ei+',true,'+en.r+',\''+lv+'\','+oi+','+ai+','+act.es.length+')">✅ Vrai</button>';
+      html+='<button class="vf-btn" id="vff-'+id+'-'+ei+'" onclick="ckVF(\''+id+'\','+ei+',false,'+en.r+',\''+lv+'\','+oi+','+ai+','+act.es.length+')">❌ Faux</button></div>';
+      html+='<div id="fb-vf-'+id+'-'+ei+'"></div>';
+    });
+    html+='<div id="fb-vftot-'+id+'"></div>';
+  } else if(act.type==='assoc'){
+    html+='<div style="font-size:13px;color:#555;margin-bottom:12px">'+act.intro+'</div>';
+    var sh=act.ps.map(function(p,i){return{t:p.d,i:i};}).sort(function(){return Math.random()-.5;});
+    html+='<div class="match-grid"><div class="match-col">';
+    act.ps.forEach(function(p,i){html+='<div class="match-item" id="ag-'+id+'-'+i+'" onclick="ckAssoc(\''+id+'\',\'g\','+i+',\''+lv+'\','+oi+','+ai+')">'+p.g+'</div>';});
+    html+='</div><div class="match-col">';
+    sh.forEach(function(s){html+='<div class="match-item" id="ad-'+id+'-'+s.i+'" onclick="ckAssoc(\''+id+'\',\'d\','+s.i+',\''+lv+'\','+oi+','+ai+')">'+s.t+'</div>';});
+    html+='</div></div><div id="fb-assoc-'+id+'"></div>';
+  }
+  html+='</div></div>';
+  return html;
+}
+
+function majProg(lv,done,total){
+  var pct=total>0?Math.round((done/total)*100):0;
+  var p=document.getElementById(lv+'-prog');if(p)p.style.width=pct+'%';
+  var l=document.getElementById(lv+'-lbl');if(l)l.textContent=done+' activité'+(done>1?'s':'')+' sur '+total+' complétée'+(done>1?'s':'');
+}
+
+function majScore(lv){
+  var obj=D[lv][P[lv].idx];
+  var total=obj.acts.length;
+  var done=Object.keys(P[lv].sc).length;
+  var sc=document.getElementById(lv+'-sc');if(sc)sc.textContent=done+'/'+total;
+  var sv=document.getElementById(lv+'-sv');
+  if(sv)sv.textContent=done===0?'Complete les activités pour voir ton score':done<total?done+' activité'+(done>1?'s':'')+' complétée'+(done>1?'s':'')+'  sur '+total:'✅ Toutes les activités complétées !';
+  majProg(lv,done,total);
+}
+
+// QCM
+function ckQCM(id,qi,choix,ans,lv,oi,ai,total){
+  var opts=document.getElementById('opts-'+id+'-'+qi);
+  if(!opts||opts.querySelector('.correct')||opts.querySelector('.wrong'))return;
+  var btns=opts.querySelectorAll('.qcm-opt');
+  for(var i=0;i<btns.length;i++)btns[i].disabled=true;
+  btns[choix].classList.add(choix===ans?'correct':'wrong');
+  if(choix!==ans)btns[ans].classList.add('correct');
+  var q=D[lv][oi].acts[ai].qs[qi];
+  var fb=document.getElementById('fb-'+id+'-'+qi);
+  if(fb)fb.innerHTML='<div class="fb-box '+(choix===ans?'fb-ok':'fb-ko')+'">'+q.f+'</div>';
+  var k=id;
+  if(!qcmDone[k])qcmDone[k]=0;
+  qcmDone[k]++;
+  if(qcmDone[k]>=total){P[lv].sc[ai]=1;majScore(lv);}
+}
+
+// TROUS
+function ckTrous(id,lv,oi,ai){
+  var act=D[lv][oi].acts[ai];
+  var ok=0;
+  act.ph.forEach(function(p,pi){
+    var el=document.getElementById('tr-'+id+'-'+pi);if(!el)return;
+    if(el.value.trim().toLowerCase()===p.an.toLowerCase()){el.classList.add('ok');ok++;}
+    else{el.classList.add('err');el.value=p.an;}
+    el.disabled=true;
+  });
+  var fb=document.getElementById('fb-trous-'+id);
+  if(fb)fb.innerHTML='<div class="fb-box '+(ok===act.ph.length?'fb-ok':'fb-ko')+'">'+(ok===act.ph.length?'✅ Parfait ! Toutes les réponses sont correctes.':'❌ '+ok+'/'+act.ph.length+' correctes. Les bonnes réponses sont affichées.')+'</div>';
+  var btn=document.querySelector('[onclick^="ckTrous(\''+id+'\'"]');if(btn)btn.disabled=true;
+  P[lv].sc[ai]=1;majScore(lv);
+}
+
+// VF
+function ckVF(id,ei,isTrue,correct,lv,oi,ai,total){
+  var vb=document.getElementById('vfv-'+id+'-'+ei);
+  var fb2=document.getElementById('vff-'+id+'-'+ei);
+  if(!vb||vb.disabled)return;
+  var ok=(isTrue===correct);
+  if(isTrue){vb.classList.add(ok?'sv':'sf');if(!ok&&fb2)fb2.classList.add('sv');}
+  else{if(fb2)fb2.classList.add(ok?'sv':'sf');if(!ok)vb.classList.add('sv');}
+  vb.disabled=true;if(fb2)fb2.disabled=true;
+  var act=D[lv][oi].acts[ai];
+  var fbEl=document.getElementById('fb-vf-'+id+'-'+ei);
+  if(fbEl)fbEl.innerHTML='<div class="fb-box '+(ok?'fb-ok':'fb-ko')+'">'+act.es[ei].x+'</div>';
+  var k='vf-'+id;
+  if(!P[lv].vfD[k])P[lv].vfD[k]=0;
+  P[lv].vfD[k]++;
+  if(P[lv].vfD[k]>=total){
+    var ft=document.getElementById('fb-vftot-'+id);
+    if(ft)ft.innerHTML='<div class="fb-box fb-ok" style="margin-top:8px">✅ Activité Vrai/Faux terminée !</div>';
+    P[lv].sc[ai]=1;majScore(lv);
+  }
+}
+
+// ASSOC
+var asSel={};var asDone={};
+function ckAssoc(id,col,idx,lv,oi,ai){
+  if(!asSel[id])asSel[id]={g:null,d:null};
+  if(!asDone[id])asDone[id]=0;
+  var el=document.getElementById('a'+(col==='g'?'g':'d')+'-'+id+'-'+idx);
+  if(!el||el.classList.contains('matched'))return;
+  document.querySelectorAll('[id^="a'+col+'-'+id+'-"]').forEach(function(e){if(!e.classList.contains('matched'))e.classList.remove('sel');});
+  el.classList.add('sel');asSel[id][col]=idx;
+  if(asSel[id].g!==null&&asSel[id].d!==null){
+    if(asSel[id].g===asSel[id].d){
+      var eg=document.getElementById('ag-'+id+'-'+asSel[id].g);
+      var ed=document.getElementById('ad-'+id+'-'+asSel[id].d);
+      if(eg){eg.classList.remove('sel');eg.classList.add('matched');}
+      if(ed){ed.classList.remove('sel');ed.classList.add('matched');}
+      asDone[id]++;
+      var act=D[lv][oi].acts[ai];
+      if(asDone[id]>=act.ps.length){
+        var fb=document.getElementById('fb-assoc-'+id);
+        if(fb)fb.innerHTML='<div class="fb-box fb-ok">✅ Excellent ! Toutes les associations sont correctes.</div>';
+        P[lv].sc[ai]=1;majScore(lv);
+      }
+    }else{
+      var eg2=document.getElementById('ag-'+id+'-'+asSel[id].g);
+      var ed2=document.getElementById('ad-'+id+'-'+asSel[id].d);
+      if(eg2){eg2.classList.add('bad');setTimeout(function(){eg2.classList.remove('bad','sel');},400);}
+      if(ed2){ed2.classList.add('bad');setTimeout(function(){ed2.classList.remove('bad','sel');},400);}
+    }
+    asSel[id]={g:null,d:null};
+  }
+}
+
+// ============ TEST ============
+var TQ={
+ecrit:[
+{lv:'A1',tag:'ta1',doc:{t:'Affiche — Centre culturel',c:'CENTRE CULTUREL HASSAN II — RABAT\n\nCOURS DE FRANÇAIS — SESSION AUTOMNE\n\nNiveaux : A1, A2, B1, B2\nHoraires : Lundi, mercredi et vendredi\nDe 9h à 11h ou de 17h à 19h\nInscriptions : Du 1er au 15 septembre\nTarif : 800 DH/mois'},q:'Quand ont lieu les inscriptions ?',os:["En octobre","Du 1er au 15 septembre","Tout le mois de septembre","En août"],a:1,f:"✅ Les inscriptions ont lieu 'du 1er au 15 septembre'."},
+{lv:'A2',tag:'ta2',doc:{t:'Règlement de bibliothèque',c:'• Les livres peuvent être empruntés pour 2 semaines.\n• Le renouvellement est possible une seule fois.\n• En cas de retard : pénalité de 2 DH par jour.\n• Les documents patrimoniaux ne peuvent pas être empruntés.\n• Le silence est obligatoire dans les salles de lecture.'},q:'Que se passe-t-il si on rend un livre en retard ?',os:['Rien du tout','On paye 2 DH par jour','On ne peut plus emprunter','On voit le directeur'],a:1,f:"✅ 'Une pénalité de 2 DH par jour s'applique' en cas de retard."},
+{lv:'B1',tag:'tb1',doc:{t:'Article de magazine',c:"Le numérique transforme profondément nos façons d'apprendre. Si les plateformes en ligne offrent une flexibilité inédite, certains pédagogues soulignent que l'apprentissage à distance ne remplace pas totalement l'interaction humaine en classe."},q:"Quelle est la nuance principale de cet article ?",os:["Le numérique est meilleur que la classe","La classe est supérieure au numérique","Le numérique offre des avantages mais ne remplace pas la classe","Le numérique est inutile"],a:2,f:"✅ L'article nuance : le numérique offre de la flexibilité, mais ne remplace pas totalement la classe."},
+{lv:'B2',tag:'tb2',doc:{t:'Presse',c:"La gentrification des médinas marocaines soulève des questions complexes. La réhabilitation du patrimoine attire des investisseurs mais provoque le déplacement des habitants d'origine, incapables de faire face à la hausse des loyers."},q:'Quel paradoxe est décrit ?',os:["La beauté et la dégradation des médinas","La réhabilitation qui bénéficie au patrimoine mais expulse les habitants","L'attraction touristique sans visiteurs","Le développement sans investisseurs"],a:1,f:"✅ La réhabilitation bénéficie au patrimoine mais expulse les habitants — c'est le paradoxe."},
+{lv:'C1',tag:'tc1',doc:{t:'Essai philosophique',c:"La reconnaissance sociale, selon Honneth, implique une triple dimension : l'amour (liens affectifs), le droit (statut citoyen) et la solidarité (contribution valorisée). Le mépris de l'une de ces sphères engendre des souffrances identitaires."},q:'Combien de dimensions comprend la reconnaissance selon Honneth ?',os:['1','2','3','4'],a:2,f:"✅ Honneth identifie 3 dimensions : l'amour, le droit et la solidarité."},
+{lv:'C1',tag:'tc1',doc:{t:'Chronique',c:"L'injonction au bonheur est peut-être l'une des tyrannies les plus insidieuses. En faisant du bien-être un impératif moral, nous culpabilisons ceux qui souffrent et réduisons la mélancolie à un dysfonctionnement."},q:"Quelle est la thèse centrale ?",os:["Le bonheur est accessible à tous","La société valorise trop la souffrance","L'obligation d'être heureux est une pression sociale oppressante","La mélancolie est une maladie"],a:2,f:"✅ L'auteur critique l'injonction au bonheur comme une tyrannie qui oppresse ceux qui souffrent."}
+],
+oral:[
+{lv:'A1',tag:'ta1',audio:{t:'Un message sur répondeur',d:'▶ Écouter le message'},script:"Bonjour, tu es bien sur le répondeur de Leila. Je ne peux pas répondre pour le moment. Laisse-moi un message et je te rappelle dès que possible. Merci !",q:"Pourquoi Leila ne répond-elle pas ?",os:["Elle est au travail","Elle ne peut pas répondre pour le moment","Son téléphone est éteint","Elle est en voyage"],a:1,f:"✅ Leila dit 'je ne peux pas répondre pour le moment'."},
+{lv:'A2',tag:'ta2',audio:{t:"Une annonce dans un aéroport",d:'▶ Écouter l\'annonce'},script:"Attention mesdames et messieurs. Le vol AT 547 à destination de Paris Charles de Gaulle est retardé d'environ quarante-cinq minutes en raison de conditions météorologiques défavorables. Nous nous excusons pour ce désagrément.",q:'Pourquoi le vol est-il retardé ?',os:['Un problème technique','Des conditions météorologiques','Un retard de l\'équipage','Une grève'],a:1,f:"✅ Le vol est retardé 'en raison de conditions météorologiques défavorables'."},
+{lv:'B1',tag:'tb1',audio:{t:"Extrait d'émission radio",d:'▶ Écouter l\'extrait'},script:"Selon une étude récente, les jeunes Marocains passent en moyenne quatre heures par jour sur les réseaux sociaux. Ces plateformes soulèvent des préoccupations liées à la concentration et au bien-être mental. Les spécialistes recommandent de limiter l'usage à deux heures quotidiennes.",q:'Que recommandent les spécialistes ?',os:['Arrêter les réseaux sociaux','Limiter à 2h par jour','Ne les utiliser que pour l\'info','Les utiliser le week-end seulement'],a:1,f:"✅ Ils recommandent de 'limiter l'usage à deux heures quotidiennes'."},
+{lv:'B2',tag:'tb2',audio:{t:'Discussion entre étudiants',d:'▶ Écouter la discussion'},script:"Je suis partagée. D'un côté, je suis contente d'avoir été sélectionnée. Mais de l'autre, ça implique de partir six mois à l'étranger, loin de ma famille. C'est une belle opportunité, mais ce n'est pas une décision facile.",q:"Comment l'étudiante se sent-elle ?",os:['Enthousiaste sans réserve','Totalement opposée à partir','Partagée entre joie et hésitation','Indifférente'],a:2,f:"✅ Elle est 'partagée' — contente mais hésitante."},
+{lv:'C1',tag:'tc1',audio:{t:'Conférence universitaire',d:'▶ Écouter l\'extrait'},script:"La didactique des langues s'est détournée des méthodes traditionnelles centrées sur la grammaire, au profit d'approches communicatives et actionnelles qui placent l'apprenant comme acteur social. Cette évolution suppose une redéfinition du rôle de l'enseignant.",q:'Quel changement est décrit ?',os:['Passage de la communication à la grammaire','Passage des méthodes traditionnelles aux approches actionnelles','Remplacement des enseignants par des machines','Fin des cours en présentiel'],a:1,f:"✅ Passage des méthodes traditionnelles aux approches communicatives et actionnelles."},
+{lv:'C1',tag:'tc1',audio:{t:'Débat radiophonique',d:'▶ Écouter le débat'},script:"Je ne nie pas la nécessité d'une réforme, mais je m'interroge sur la précipitation avec laquelle elle est menée. Changer les curricula sans former correctement les enseignants, c'est bâtir sur du sable.",q:"Quel est l'argument principal ?",os:["Il est contre toute réforme","La réforme est bien conçue","La réforme va trop vite sans former les enseignants","Il défend le système actuel"],a:2,f:"✅ Il critique la 'précipitation' et l'absence de formation des enseignants."}
+],
+linguistique:[
+{lv:'A1',tag:'ta1',q:'Complète : "Nous _____ étudiants."',os:['est','êtes','sommes','suis'],a:2,f:'✅ "Sommes" — conjugaison de "être" à la 1ère personne du pluriel.'},
+{lv:'A2',tag:'ta2',q:'Hier soir, nous _____ au cinéma. (aller)',os:['allons','sommes allés','irons','allions'],a:1,f:'✅ "Sommes allés" = passé composé. "Aller" se conjugue avec être.'},
+{lv:'B1',tag:'tb1',q:'Il faut que tu _____ attentif. (être)',os:['es','étais','sois','sera'],a:2,f:'✅ "Il faut que" + subjonctif : "sois" est le subjonctif de "être".'},
+{lv:'B2',tag:'tb2',q:"Si j'avais plus de temps, je _____ davantage. (voyager)",os:['voyagerais','voyagerai','voyageais','ai voyagé'],a:0,f:'✅ Si + imparfait → conditionnel présent : je voyagerais.'},
+{lv:'C1',tag:'tc1',q:'Laquelle est correcte ?',os:["Quoiqu'il en soit, la décision a été prise.","Quoique il en soit, la décision a été prise.","Quoi qu'il en soit, la décision a été prise.","Quoi que il en soit, la décision a été prise."],a:2,f:'✅ "Quoi qu\'il en soit" s\'écrit en deux mots séparés.'},
+{lv:'C2',tag:'tc2',q:'Quel est le registre de "Il a trépassé" vs "Il est mort" ?',os:['Familier','Courant','Soutenu/littéraire','Vulgaire'],a:2,f:'✅ "Trépasser" appartient au registre soutenu ou littéraire.'}
+]};
+
+var TC=['ecrit','oral','linguistique'];
+var TL={ecrit:'Compréhension écrite',oral:'Compréhension orale',linguistique:'Activités linguistiques'};
+var TI={ecrit:'📖',oral:'🎧',linguistique:'🔤'};
+var TC2={ecrit:'#dbeafe',oral:'#dcfce7',linguistique:'#f3e8ff'};
+var TLVS=['A1','A2','B1','B2','C1','C2'];
+var TLVN={A1:'Découverte',A2:'Intermédiaire',B1:'Seuil',B2:'Avancé',C1:'Autonome',C2:'Maîtrise'};
+var TLVC={A1:'#dbeafe',A2:'#dcfce7',B1:'#fef9c3',B2:'#ffe4e6',C1:'#f3e8ff',C2:'#f1f5f9'};
+var TLVT={A1:'#1d4ed8',A2:'#15803d',B1:'#a16207',B2:'#be123c',C1:'#7e22ce',C2:'#334155'};
+var tc=0,tq=0,tans=false;
+var tsc={ecrit:0,oral:0,linguistique:0};
+var tsk={ecrit:0,oral:0,linguistique:0};
+var tcl={ecrit:'A1',oral:'A1',linguistique:'A1'};
+
+function demarrerTest(){showPage('test');setTimeout(function(){renderTQ();},50);}
+
+function renderTHdr(){
+  var comp=TC[tc];
+  var b=document.getElementById('comp-badge');if(b){b.textContent=TI[comp];b.style.background=TC2[comp];}
+  var n=document.getElementById('comp-name');if(n)n.textContent=TL[comp];
+  var ctr=document.getElementById('q-counter');if(ctr)ctr.textContent='Question '+(tq+1)+' / '+TQ[comp].length;
+  var pf=document.getElementById('prog-fill');if(pf)pf.style.width=((tc*6+tq)/18*100)+'%';
+  var st=document.getElementById('steps');
+  if(st)st.innerHTML=TQ[comp].map(function(_,i){return '<div class="step'+(i<tq?' done':i===tq?' cur':'')+'" ></div>';}).join('');
+}
+
+function renderTQ(){
+  renderTHdr();
+  var comp=TC[tc];var q=TQ[comp][tq];tans=false;
+  var bn=document.getElementById('btn-next');if(bn)bn.classList.remove('show');
+  var html='<div class="q-card"><span class="lv-tag '+q.tag+'">'+q.lv+'</span>';
+  if(q.doc)html+='<div class="doc-box"><div class="doc-lbl">'+q.doc.t+'</div>'+q.doc.c.replace(/\n/g,'<br>')+'</div>';
+  if(q.audio){
+    var aid='aud-'+tc+'-'+tq;
+    html+='<div class="audio-box" onclick="playAud(\''+aid+'\',\''+q.script.replace(/'/g,"\\'")+'\')"><div class="audio-play" id="'+aid+'">▶</div><div class="audio-info"><div class="audio-title">'+q.audio.t+'</div><div class="audio-sub">'+q.audio.d+'</div></div></div>';
+  }
+  html+='<div class="q-text">'+q.q+'</div><div class="opts" id="topts">';
+  for(var i=0;i<q.os.length;i++)html+='<button class="opt" onclick="chOpt(this,'+i+')"><span class="opt-l">'+String.fromCharCode(65+i)+'</span>'+q.os[i]+'</button>';
+  html+='</div><button class="skip-btn" id="btn-passer" onclick="passerQ()">⏭ Je ne sais pas — passer</button><div id="tfb"></div></div>';
+  var qz=document.getElementById('q-zone');if(qz)qz.innerHTML=html;
+}
+
+function playAud(aid,script){
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(script);u.lang='fr-FR';u.rate=0.9;
+    var btn=document.getElementById(aid);if(btn)btn.textContent='⏸';
+    u.onend=function(){if(btn)btn.textContent='▶';};
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function chOpt(el,idx){
+  if(tans)return;tans=true;
+  var comp=TC[tc];var q=TQ[comp][tq];
+  var p=document.getElementById('btn-passer');if(p)p.style.display='none';
+  var opts=document.querySelectorAll('#topts .opt');
+  for(var i=0;i<opts.length;i++)opts[i].disabled=true;
+  if(idx===q.a){el.classList.add('correct');tsc[comp]++;}
+  else{el.classList.add('wrong');if(opts[q.a])opts[q.a].classList.add('show-ans');}
+  var fb=document.getElementById('tfb');if(fb)fb.innerHTML='<div class="fb-t '+(idx===q.a?'ok':'ko')+'">'+q.f+'</div>';
+  var bn=document.getElementById('btn-next');if(bn){bn.classList.add('show');bn.textContent=(tc===TC.length-1&&tq===5)?'Voir mes résultats →':'Question suivante →';}
+}
+
+function passerQ(){
+  if(tans)return;tans=true;
+  var comp=TC[tc];var q=TQ[comp][tq];tsk[comp]++;
+  var p=document.getElementById('btn-passer');if(p)p.style.display='none';
+  var opts=document.querySelectorAll('#topts .opt');
+  for(var i=0;i<opts.length;i++)opts[i].disabled=true;
+  if(opts[q.a])opts[q.a].classList.add('show-ans');
+  var fb=document.getElementById('tfb');if(fb)fb.innerHTML='<div class="fb-t sk">Question passée — la bonne réponse était : <strong>'+q.os[q.a]+'</strong>.</div>';
+  var bn=document.getElementById('btn-next');if(bn){bn.classList.add('show');bn.textContent=(tc===TC.length-1&&tq===5)?'Voir mes résultats →':'Question suivante →';}
+}
+
+function questionSuivante(){
+  var comp=TC[tc];
+  if(tq<TQ[comp].length-1){tq++;renderTQ();}
+  else{
+    tcl[comp]=TLVS[Math.min(tsc[comp],5)];
+    if(tc<TC.length-1){tc++;tq=0;renderTQ();}
+    else{affResult();}
+  }
+  window.scrollTo(0,0);
+}
+
+function niveauGlobal(){
+  TC.forEach(function(c){tcl[c]=TLVS[Math.min(tsc[c],5)];});
+  var idx=TC.map(function(c){return TLVS.indexOf(tcl[c]);});
+  return TLVS[Math.min(Math.round(idx.reduce(function(a,b){return a+b;},0)/idx.length),5)];
+}
+
+function affResult(){
+  showPage('result');
+  var gl=niveauGlobal();
+  var el=document.getElementById('res-level');if(el)el.textContent=gl;
+  var en=document.getElementById('res-level-name');if(en)en.textContent=TLVN[gl];
+  var tp=TC.reduce(function(a,c){return a+tsk[c];},0);
+  var sc=document.getElementById('res-scores');
+  if(sc)sc.innerHTML=TC.map(function(c){return '<div class="rs-item"><div class="rs-n">'+tsc[c]+'/6</div><div class="rs-l">'+(c==='ecrit'?'Compréhension<br>écrite':c==='oral'?'Compréhension<br>orale':'Activités<br>linguistiques')+'</div></div>';}).join('')+(tp>0?'<div class="rs-item"><div class="rs-n">'+tp+'</div><div class="rs-l">Questions<br>passées</div></div>':'');
+  var cr=document.getElementById('comp-results');
+  if(cr)cr.innerHTML=TC.map(function(c){return '<div class="cr">'+TI[c]+'<div class="cr-comp">'+TL[c]+'</div><div class="cr-level" style="color:'+TLVT[tcl[c]]+'">'+tcl[c]+'</div><div class="cr-score">'+tsc[c]+'/6</div></div>';}).join('');
+  var skills={A1:['💬 Conversation de base','📖 Vocabulaire simple','🔤 Présent indicatif','✍️ Phrases courtes'],A2:['💬 Situations du quotidien','📖 Vocabulaire courant','🔤 Passé composé','📝 Messages simples'],B1:['💬 Débats simples','📖 Vocabulaire varié','🔤 Subjonctif','✍️ Articles courts'],B2:['💬 Argumentation','📖 Expressions idiomatiques','🔤 Stylistique','📝 Essais'],C1:['💬 Nuances et registres','📖 Langue soutenue','🔤 Rhétorique','📝 Textes complexes'],C2:['💬 Maîtrise totale','📖 Langue littéraire','🔤 Analyse','📝 Création']};
+  var cta=document.getElementById('cta-result');
+  if(cta)cta.innerHTML='<div class="rec-box"><div class="rec-head"><div class="rec-badge" style="background:'+TLVC[gl]+';color:'+TLVT[gl]+'">'+gl+'</div><div><div style="font-size:15px;font-weight:600;color:#1a1a2e">Parcours recommandé : '+gl+' — '+TLVN[gl]+'</div><div style="font-size:12px;color:#888;margin-top:2px">Commence dès maintenant</div></div></div><div class="skill-pills">'+(skills[gl]||skills['A1']).map(function(s){return '<button class="skill-pill" onclick="showPage(\''+(gl==='A2'||gl==='B1'||gl==='B2'||gl==='C1'||gl==='C2'?'a2':'a1')+'\')">'+s+'</button>';}).join('')+'</div><button class="btn-start-lv" onclick="showPage(\''+(gl==='A1'?'a1':'a2')+'\')">▶ Commencer mon parcours '+gl+'</button></div>';
+}
+
+function recommencerTest(){
+  tc=0;tq=0;tans=false;
+  tsc={ecrit:0,oral:0,linguistique:0};
+  tsk={ecrit:0,oral:0,linguistique:0};
+  tcl={ecrit:'A1',oral:'A1',linguistique:'A1'};
+  showPage('test-intro');
+}
+</script>
+</body>
+</html>
